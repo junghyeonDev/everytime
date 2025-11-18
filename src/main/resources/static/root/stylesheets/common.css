@@ -1,0 +1,71 @@
+@charset "UTF-8";
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.5/dist/web/static/pretendard.css");
+
+:root {
+    --content-max-width: 75rem;
+
+    --aside-border: 0.0625rem solid #dfdfdf;
+    --border: 0.0625rem solid #dfdfdf;
+    --global-color-black1: #000000;
+    --global-color-black2: #444444;
+    --global-color-blue: #3744a5;
+    --global-color-gray1: #737373;
+    --global-color-gray2: #a6a6a6;
+    --global-color-gray3: #F5F5F5;
+    --global-color-gray4: #F8F8F8;
+    --global-color-green: #5DC84D;
+    --global-color-red: #C62917;
+    --global-color-sky: #0ba0af;
+    --global-color-white: #FFFFFF;
+    --global-color-yellow: #FFCC1D;
+    --profile-background-color: #C5CED0;
+}
+
+html {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+}
+
+body {
+    width: 100%;
+    min-height: 100%;
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+    justify-content: flex-start;
+    margin: unset;
+    position: absolute;
+}
+
+a:link, a:visited {
+    color: unset;
+    text-decoration: unset;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font: inherit;
+    margin-block: unset;
+    margin-inline: unset;
+}
+
+input, select {
+    width: 100%;
+    appearance: none;
+    background-color: unset;
+    border: unset;
+    border-image: unset;
+    box-sizing: border-box;
+    color: unset;
+    font: unset;
+    margin: unset;
+    outline: unset;
+    padding: unset;
+}
+
+ol, ul {
+    list-style-type: none;
+    margin-block: unset;
+    margin-inline: unset;
+    padding-inline: unset;
+}

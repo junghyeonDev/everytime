@@ -1,0 +1,18 @@
+body > .footer > .list {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding: 1rem 0;
+}
+
+body > .footer > .list > .item > .button {
+    text-decoration: none;
+    font-size: 0.75rem;
+    color: var(--global-color-black2);
+    margin: 0 0.5rem;
+}
+
+body > .footer > .list > .item > .button:not(.disabled):hover {
+    color: var(--global-color-red);
+}

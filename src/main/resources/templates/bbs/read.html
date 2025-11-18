@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<!--/*@thymesVar id="userEntity" type="dev.junghyeon.everytime.entities.member.UserEntity"*/-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>에브리타임</title>
+    <link rel="stylesheet" th:href="@{/root/stylesheets/common.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/header.css}">
+    <link rel="stylesheet" th:href="@{/bbs/stylesheets/read.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/aside.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/footer.css}">
+    <script th:if="${articleReadVo == null}">
+        alert('부적절한 접근입니다.');
+        window.history.back();
+    </script>
+    <script th:if="${articleReadVo.getResult().name().equals('NOT_FOUND')}">
+        alert('존재하지 않는 게시글입니다.');
+        window.history.back();
+    </script>
+    <script th:if="${articleReadVo.getResult().name().equals('NOT_ALLOWED')}">
+        alert('게시글을 확인할 권한이 없습니다.');
+        window.history.back();
+    </script>
+    <script src="https://kit.fontawesome.com/5434c9456a.js" crossorigin="anonymous"></script>
+    <script defer th:src="@{/fragments/scripts/header.js}"></script>
+    <script defer th:src="@{/bbs/scripts/read.js}"></script>
+</head>
+<body>
+<th:block th:replace="~{fragments/header.html :: header('board', true)}"></th:block>
+<main class="main">
+    <section class="content">
+        <span hidden rel="boardListURI" th:text="'/bbs/board/list/' + ${articleReadVo.getBoardId()} + '/' + ${p == null ? 1 : p}"></span>
+        <a class="board" th:href="@{'/bbs/board/list/' + ${articleReadVo.getBoardId()} + '/' + ${p == null ? 1 : p}}" th:text="${articleReadVo.getBoardName()}"></a>
+        <div class="content">
+            <div class="article">
+                <span hidden rel="article-index" th:data-article-index="${articleReadVo.getIndex()}"></span>
+                <div class="top">
+                    <div class="info">
+                        <div class="image">
+                            <i class="icon fa-solid fa-user"></i>
+                        </div>
+                        <div class="article-info">
+                            <div class="text nickname" th:text="${articleReadVo.isAnonymous() ? '익명' : articleReadVo.getUserNickname()}"></div>
+                            <div class="text date" th:text="${T(dev.junghyeon.everytime.utils.DateUtil).format(articleReadVo.getWrittenAt())}"></div>
+                        </div>
+                    </div>
+                    <span class="text-container" th:data-comment-index="0">
+                        <a class="text">쪽지</a>
+                        <a class="text">신고</a>
+                        <a class="text" rel="delete-button" th:if="${userEntity.getIndex() == articleReadVo.getUserIndex()}">삭제</a>
+                    </span>
+                </div>
+                <div class="main">
+                    <div class="title" th:text="${articleReadVo.getTitle()}"></div>
+                    <div class="content" th:text="${articleReadVo.getContent()}"></div>
+                    <div class="info">
+                        <span class="item like">
+                            <i class="icon fa-regular fa-thumbs-up"></i>
+                            <span class="count" rel="article-like-count" th:text="${articleReadVo.getLikeCount()}"></span>
+                        </span>
+                        <span class="item comment">
+                            <i class="icon fa-regular fa-comment"></i>
+                            <span class="count" rel="article-comment-count" th:text="${articleReadVo.getCommentCount()}"></span>
+                        </span>
+                        <span class="item scrap">
+                            <i class="icon fa-regular fa-star"></i>
+                            <span class="count" rel="article-scrap-count" th:text="${articleReadVo.getScrapCount()}"></span>
+                        </span>
+                    </div>
+                    <div class="button-container" th:data-comment-index="0">
+                        <a class="button" rel="like-button">
+                            <i class="icon fa-regular fa-thumbs-up"></i>
+                            <span class="text">공감</span>
+                        </a>
+                        <a class="button" rel="scrap-button">
+                            <i class="icon fa-regular fa-star"></i>
+                            <span class="text">스크랩</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="comment-container" id="comment-container">
+                <th:block th:each="comment : ${articleReadVo.getComments()}">
+                    <th:block th:replace="~{bbs/fragments/comment.html :: comment-template (${comment})}"></th:block>
+                </th:block>
+            </div>
+            <form class="comment-form" id="comment-form" method="post">
+                <input type="hidden" name="parentIndex" value="0">
+                <label class="label comment">
+                    <input class="comment-input" name="content" type="text" placeholder="댓글을 입력하세요.">
+                </label>
+                <label class="label anonymous">
+                    <input class="checkbox" name="isAnonymous" type="checkbox">
+                    <i class="icon fa-solid fa-check"></i>
+                    <span class="text">익명</span>
+                </label>
+                <label class="submit">
+                    <input class="submit-button" type="submit" value="">
+                    <i class="icon fa-solid fa-pen"></i>
+                </label>
+            </form>
+        </div>
+        <div class="content-foot">
+            <a class="button" th:href="@{'/bbs/board/list/' + ${articleReadVo.getBoardId()} + '/' + ${p == null ? 1 : p}}">
+                <i class="icon fa-solid fa-list"></i>
+                글 목록
+            </a>
+        </div>
+    </section>
+    <th:block th:replace="~{fragments/aside.html :: aside}"></th:block>
+</main>
+<th:block th:replace="~{fragments/footer.html :: footer}"></th:block>
+</body>
+</html>

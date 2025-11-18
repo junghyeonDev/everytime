@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<!--/*@thymesVar id="userEntity" type="dev.junghyeon.everytime.entities.member.UserEntity"*/-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>에브리타임</title>
+    <link rel="stylesheet" th:href="@{/root/stylesheets/common.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/header.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/aside.css}">
+    <link rel="stylesheet" th:href="@{/root/stylesheets/index.signed.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/footer.css}">
+    <script src="https://kit.fontawesome.com/5434c9456a.js" crossorigin="anonymous"></script>
+    <script defer th:src="@{/fragments/scripts/header.js}"></script>
+    <script th:if="${userEntity == null}">
+        alert('잘못된 접근입니다.');
+        window.history.back();
+    </script>
+</head>
+<body>
+<th:block th:replace="~{fragments/header.html :: header('board', true)}"></th:block>
+<main class="main">
+    <aside class="left">
+        <section class="section profile">
+            <div class="image">
+                <i class="icon fa-solid fa-user"></i>
+            </div>
+            <div class="nickname" th:text="${userEntity.getNickname()}"></div>
+            <div class="text name" th:text="${userEntity.getStudentClass() < 10 ? '0' : ''} + ${userEntity.getStudentClass()} + '학번'"></div>
+            <!-- ps : 전화번호를 통한 본인인증 생략으로 이름을 학번으로 대체하였습니다. -->
+            <div class="text id" th:text="${userEntity.getId()}"></div>
+            <div class="link-container">
+                <a class="link" th:href="@{/user/my}">
+                    <span class="text my">내 정보</span>
+                </a>
+                <a class="link" th:href="@{/user/logout}">
+                    <span class="text logout">로그아웃</span>
+                </a>
+            </div>
+        </section>
+        <section class="section history">
+            <a class="link my-article" th:href="@{/user/my-article}">
+                <i class="icon fa-solid fa-list"></i>
+                <span class="text">내가 쓴 글</span>
+            </a>
+            <a class="link my-comment" th:href="@{/user/my-comment-article}">
+                <i class="icon fa-regular fa-comment"></i>
+                <span class="text">댓글 단 글</span>
+            </a>
+            <a class="link my-scrap" th:href="@{/user/my-scrap}">
+                <i class="icon fa-regular fa-star"></i>
+                <span class="text">내 스크랩</span>
+            </a>
+        </section>
+    </aside>
+    <section class="content">
+        <th:block th:each="preview : ${previews}">
+            <th:block th:replace="~{bbs/fragments/preview-titled.html :: preview (${preview})}"></th:block>
+            <th:block th:replace="~{bbs/fragments/preview-untitled.html :: preview (${preview})}"></th:block>
+        </th:block>
+    </section>
+    <th:block th:replace="~{fragments/aside.html :: aside}"></th:block>
+</main>
+<th:block th:replace="~{fragments/footer.html :: footer}"></th:block>
+</body>
+</html>

@@ -1,0 +1,397 @@
+body > .main {
+    width: var(--content-max-width);
+    align-items: flex-start;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 1rem 0;
+}
+
+/* max-width: var(--content-max-width) 는 불가능한 것으로 보임 */
+@media (max-width: 75rem) {
+    body > .main {
+        width: 95vw;
+    }
+}
+
+body > .main > * + * {
+    margin-left: 1rem;
+}
+
+body > .main > .content {
+    flex: 1;
+}
+
+body > .main > .content > * + * {
+    margin-top: 0.25rem;
+}
+
+body > .main > .content > .board {
+    border: var(--border);
+    display: block;
+    font-size: 1.375rem;
+    font-weight: 600;
+    padding: 1rem;
+}
+
+body > .main > .content > .board > .text {
+    color: var(--global-color-gray1);
+    font-size: 0.75rem;
+    font-weight: 400;
+    margin-top: 0.125rem;
+}
+
+
+body > .main > .content > .option-container {
+    padding: 1rem;
+}
+
+body > .main > .content > .option-container > .option {
+    margin-right: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+body > .main > .content > .option-container > .option.selected {
+    border-bottom: 0.125rem solid var(--global-color-red);
+    color: var(--global-color-red);
+    font-weight: 500;
+}
+
+body > .main > .content > .write {
+    background-color: var(--global-color-gray3);
+    border: var(--border);
+    border-width: 0.125rem;
+    color: var(--global-color-gray2);
+    font-weight: 500;
+    padding: 1rem;
+}
+
+body > .main > .content > .write.on {
+    background-color: var(--global-color-white);
+    padding: 0;
+}
+
+body > .main > .content > .write.on > .placeholder {
+    display: none;
+}
+
+body > .main > .content > .write > .write-form {
+    align-items: stretch;
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+body > .main > .content > .write > .write-form > * + * {
+    border-top: var(--border);
+    border-width: 0.125rem;
+}
+
+body > .main > .content > .write.on > .write-form {
+    display: flex;
+}
+
+body > .main > .content > .write > .write-form > .option-input {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 1rem;
+}
+
+body > .main > .content > .write > .write-form > .option-input > .label {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    white-space: nowrap;
+    margin-right: 0.5rem;
+}
+
+body > .main > .content > .write > .write-form > .option-input > .label > .input {
+    margin-right: 0.5rem;
+    appearance: auto;
+}
+
+body > .main > .content > .write > .write-form > .title {
+    color: rgb(0, 0, 0);
+    padding: 1rem;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+body > .main > .content > .write > .write-form > .wrap {
+    padding: 1rem;
+}
+
+body > .main > .content > .write > .write-form > .wrap > .content {
+    width: 100%;
+    height: 22rem;
+    border: 0;
+    resize: none;
+    font-size: 0.75rem;
+    padding: 0;
+}
+
+body > .main > .content > .write > .write-form > .wrap > .content:focus {
+    color: var(--global-color-black2);
+    outline: none;
+}
+
+body > .main > .content > .write > .write-form > .input-container {
+    height: 2.5rem;
+    align-items: center;
+    display: none;
+    flex-direction: row;
+    justify-content: space-between;
+    position: relative;
+}
+
+body > .main > .content > .write.on > .write-form > .input-container {
+    display: flex;
+}
+
+body > .main > .content > .write > .write-form > .input-container > .label-container {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    margin-right: 2.5rem;
+    position: absolute;
+    right: 0;
+}
+
+body > .main > .content > .write > .write-form > .input-container > .label-container > .label {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    user-select: none;
+    position: relative;
+}
+
+body > .main > .content > .write > .write-form > .input-container > .label-container > .label > * {
+    margin-right: 0.5rem;
+}
+
+body > .main > .content > .write > .write-form > .input-container > .label-container > .label > .checkbox {
+    border: var(--border);
+    border-radius: 0.125rem;
+    padding: 0.5rem;
+    right: 6rem;
+}
+
+body > .main > .content > .write > .write-form > .input-container > .label-container > .label > .checkbox:checked {
+    background-color: var(--global-color-red);
+    border: none;
+}
+
+body > .main > .content > .write > .write-form > .input-container > .label-container > .label > .checkbox:checked + .icon {
+    color: var(--global-color-white);
+    display: block;
+}
+
+body > .main > .content > .write > .write-form > .input-container > .label-container > .label > .checkbox:checked ~ .text {
+    color: var(--global-color-red);
+}
+
+body > .main > .content > .write > .write-form > .input-container > .label-container > .label > .icon {
+    left: 0.125rem;
+    display: none;
+    position: absolute;
+}
+
+body > .main > .content > .write > .write-form > .input-container > .label-container > .label > .text {
+    color: var(--global-color-gray2);
+    white-space: nowrap;
+    font-weight: 500;
+    font-size: 0.75rem;
+}
+
+body > .main > .content > .write > .write-form > .input-container > .submit {
+    right: 0;
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    position: absolute;
+}
+
+body > .main > .content > .write > .write-form > .input-container > .submit > .submit-button {
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: var(--global-color-red);
+    cursor: pointer;
+}
+
+body > .main > .content > .write > .write-form > .input-container > .submit > .icon {
+    color: var(--global-color-white);
+    cursor: pointer;
+    position: absolute;
+    font-size: 1rem;
+}
+
+body > .main > .content > .article-container {
+    align-items: stretch;
+    border: var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+body > .main > .content > .article-container > * + * {
+    border-top: var(--border);
+}
+
+body > .main > .content > .article-container > .no-article {
+    color: var(--global-color-gray2);
+    font-size: 1rem;
+    font-weight: 300;
+    margin: 1rem auto;
+}
+
+body > .main > .content > .article-container > .article:hover {
+    background-color: var(--global-color-gray4);
+}
+
+body > .main > .content > .article-container > .article.untitled > .top {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    margin-top: 0.75rem;
+    margin-left: 0.75rem;
+}
+
+body > .main > .content > .article-container > .article.untitled > .top > .image {
+    width: 1.25rem;
+    height: 1.25rem;
+    align-items: center;
+    background-color: var(--profile-background-color);
+    border-radius: 0.25rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-right: 0.25rem;
+}
+
+body > .main > .content > .article-container > .article.untitled > .top > .nickname {
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-right: 0.5rem;
+}
+
+body > .main > .content > .article-container > .article.untitled > .top > .date {
+    color: var(--global-color-gray2);
+    font-size: 0.75rem;
+}
+
+body > .main > .content > .article-container > .article.untitled > .top > .image > .icon {
+    color: var(--global-color-white);
+    font-size: 0.75rem;
+}
+
+body > .main > .content > .article-container > .article.titled > .title {
+    font-size: 0.875rem;
+    font-weight: 400;
+    margin-top: 0.75rem;
+    margin-left: 0.75rem;
+}
+
+body > .main > .content > .article-container > .article.titled > .content {
+    color: var(--global-color-gray1);
+    font-size: 0.75rem;
+    font-weight: 400;
+    margin-top: 0.375rem;
+    margin-left: 0.75rem;
+}
+
+body > .main > .content > .article-container > .article.untitled > .content {
+    color: var(--global-color-black2);
+    font-size: 0.875rem;
+    font-weight: 400;
+    margin-top: 0.75rem;
+    margin-left: 0.75rem;
+}
+
+body > .main > .content > .article-container > .article > .info {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+body > .main > .content > .article-container > .article.untitled > .info {
+    justify-content: flex-end;
+}
+
+body > .main > .content > .article-container > .article > .info > * {
+    margin-top: 0.375rem;
+    margin-bottom: 0.75rem;
+    margin-right: 0.5rem;
+}
+
+body > .main > .content > .article-container > .article.titled > .info > .date {
+    color: var(--global-color-gray2);
+    font-size: 0.75rem;
+    margin-left: 0.75rem;
+}
+
+body > .main > .content > .article-container > .article.titled > .info > .spring {
+    flex: 1;
+}
+
+body > .main > .content > .article-container > .article > .info > .like {
+    color: var(--global-color-red);
+}
+
+body > .main > .content > .article-container > .article > .info > .comment {
+    color: var(--global-color-sky);
+}
+
+body > .main > .content > .content-foot {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+body > .main > .content > .content-foot > .button {
+    border: var(--border);
+    border-color: var(--global-color-red);
+    border-radius: 0.25rem;
+    color: var(--global-color-red);
+    padding: 0.5rem;
+    margin: 0.25rem;
+}
+
+body > .main > .content > .content-foot > .search-form {
+    align-items: center;
+    border: var(--border);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    position: relative;
+}
+
+body > .main > .content > .content-foot > .search-form > .label {
+    position: relative;
+    margin: 1rem;
+}
+
+body > .main > .content > .content-foot > .search-form > .label > .criteria {
+    appearance: auto;
+}
+
+body > .main > .content > .content-foot > .search-form > .label > .icon {
+    right: 0;
+    position: absolute;
+}
+
+body > .main > .content > .content-foot > .search-form > .submit {
+    width: 1rem;
+    right: 1rem;
+    position: absolute;
+}
+

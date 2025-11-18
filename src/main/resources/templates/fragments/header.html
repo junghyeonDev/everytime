@@ -1,0 +1,66 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<!--/*@thymesVar id="userEntity" type="dev.junghyeon.everytime.entities.member.UserEntity"*/-->
+<header th:fragment="header (service, section)" class="header">
+    <header class="header" id="header">
+        <div class="logo-container">
+            <a class="link" th:href="@{/}">
+                <img class="logo" th:src="@{/root/images/logo.png}" alt="에브리타임 로고">
+            </a>
+            <div class="wrap">
+                <div th:class="'text every' + ${userEntity != null ? ' login' : ''}">에브리타임</div>
+                <div class="text college" th:if="${userEntity != null}" th:text="${userEntity.getCollege()}"></div>
+            </div>
+        </div>
+        <div class="service-container">
+            <a class="button" href=""> <!-- href -->
+                <span th:class="'service board' + ${service.equals('board') ? ' selected' : ''}">게시판</span>
+            </a>
+            <a class="button" href="" onclick="alert('구현x')">
+                <span th:class="'service timetable' + ${service.equals('timetable') ? ' selected' : ''}">시간표</span>
+            </a>
+            <a class="button" href="" onclick="alert('구현x')">
+                <span th:class="'service lecture' + ${service.equals('lecture') ? ' selected' : ''}">강의실</span>
+            </a>
+            <a class="button" href="" onclick="alert('구현x')">
+                <span th:class="'service calculator' + ${service.equals('calculator') ? ' selected' : ''}">학점계산기</span>
+            </a>
+            <a class="button" href="" onclick="alert('구현x')">
+                <span th:class="'service friend' + ${service.equals('friend') ? ' selected' : ''}">친구</span>
+            </a>
+            <a class="button" href="" onclick="alert('구현x')">
+                <span th:class="'service bookstore' + ${service.equals('bookstore') ? ' selected' : ''}">책방</span>
+            </a>
+            <a class="button" href="" onclick="alert('구현x')">
+                <span th:class="'service campuspick' + ${service.equals('campuspick') ? ' selected' : ''}">캠퍼스픽</span>
+            </a>
+        </div>
+        <div class="user" th:if="${userEntity != null}">
+            <a class="button message" th:href="@{/user/message}">
+                <i class="icon fa-regular fa-message"></i>
+            </a>
+            <a class="button my" th:href="@{/user/my}">
+                <i class="icon fa-regular fa-user"></i>
+            </a>
+        </div>
+        <span class="user" th:if="${userEntity == null}">
+            <a class="button login" th:href="@{/user/login}">로그인</a>
+            <a class="button register" th:href="@{/user/register}">회원가입</a>
+        </span>
+    </header>
+    <section class="section" id="section">
+        <div class="sub-board" th:if="${section == true}">
+            <a class="board" th:each="board : ${type1}" th:data-board-index="${board.getIndex()}" th:text="${board.getName()}" th:href="@{'/bbs/board/list/' + ${board.getId()}}">자유게시판1</a>
+        </div>
+        <div class="sub-board" th:if="${section == true}">
+            <a class="board" th:each="board : ${type2}" th:data-board-index="${board.getIndex()}" th:text="${board.getName()}" th:href="@{'/bbs/board/list/' + ${board.getId()}}">자유게시판1</a>
+        </div>
+        <div class="sub-board" th:if="${section == true}">
+            <a class="board" th:each="board : ${type3}" th:data-board-index="${board.getIndex()}" th:text="${board.getName()}" th:href="@{'/bbs/board/list/' + ${board.getId()}}">자유게시판1</a>
+        </div>
+        <div class="sub-board" th:if="${section == true}">
+            <a class="board" th:each="board : ${type4}" th:data-board-index="${board.getIndex()}" th:text="${board.getName()}" th:href="@{'/bbs/board/list/' + ${board.getId()}}">자유게시판1</a>
+            <a class="board etc find" th:href="@{/bbs/board/search}">게시판 찾기</a>
+        </div>
+    </section>
+</header>
+</html>

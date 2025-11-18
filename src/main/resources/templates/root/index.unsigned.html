@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>에브리타임</title>
+    <link rel="stylesheet" th:href="@{/root/stylesheets/common.css}">
+    <link rel="stylesheet" th:href="@{/root/stylesheets/index.unsigned.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/footer.css}">
+    <link rel="shortcut icon" th:href="@{/favicon.ico}">
+    <script defer th:src="@{/root/scripts/index.unsigned.js}"></script>
+</head>
+<body>
+<aside class="aside" id="aside">
+    <div class="login">
+        <div class="item logo">
+            <a class="link" href="/">
+                <img class="image" th:src="@{/root/images/logo.png}" alt="에브리타임 로고">
+            </a>
+        </div>
+        <div class="item login">
+            <a class="link" th:href="@{/user/login}">로그인</a>
+        </div>
+        <div class="item register">
+            <a class="link" th:href="@{/user/register}">에브리타임 회원가입</a>
+        </div>
+        <div class="item forgot">
+            <a class="link" onclick="alert('구현x')">아이디/비밀번호 찾기</a>
+        </div>
+    </div>
+    <div class="campus-search">
+        <div class="text">우리 학교 커뮤니티 둘러보기</div>
+        <input id="campus-search-input" type="text" class="search" placeholder="찾으시는 캠퍼스를 검색하세요.">
+    </div>
+    <div class="campus-list" id="campus-list">
+        <a class="link" th:each="college : ${colleges}" onclick="alert('비회원 상태 커뮤니티 구경 구현x')">
+            <span class="college" th:text="${college.getCollege()}"></span>
+            <span class="count" th:text="${college.getUserCount() + '명'}"></span>
+        </a>
+    </div>
+</aside>
+<section class="section main">
+    <div class="wrap">
+        <div class="screen">
+            <div class="screen home"></div>
+            <div class="screen timetable"></div>
+            <div class="screen board"></div>
+        </div>
+        <div class="info">
+            <div class="phrase">
+                대학 생활을 더 편하고 즐겁게,<br>
+                <strong>에브리타임</strong>
+            </div>
+            <div class="store">
+                <a href="#">
+                    <img th:src="@{/root/images/playstore.png}" alt="playstore">
+                </a>
+                <a href="#">
+                    <img th:src="@{/root/images/appstore.png}" alt="appstore">
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section status">
+    <div class="item title">
+        350만 대학생을 위한<br><strong>국내 1위 대학생 서비스 에브리타임!</strong>
+    </div>
+    <div class="item content">
+        시간표 작성, 수업 일정 및 할일 등 편리한 <strong>학업 관리</strong>가 가능하고,<br>
+        학식 등 유용한 <strong>학교 생활 정보</strong>를 접할 수 있으며,<br>
+        같은 캠퍼스의 학생들과 소통하는 <strong>익명 커뮤니티</strong>를 이용할 수 있습니다.
+    </div>
+    <div class="item figure">
+        <div class="number">
+            <strong class="strong">586</strong><span class="text">만</span>
+            <p class="description">가입한 대학생</p>
+        </div>
+        <hr class="line">
+        <div class="number">
+            <strong class="strong">3,306</strong><span class="text">만</span>
+            <p class="description">만들어진 시간표</p>
+        </div>
+        <hr class="line">
+        <div class="number">
+            <strong class="strong">473</strong><span class="text">만</span>
+            <p class="description">강의평/시험정보</p>
+        </div>
+        <hr class="line">
+        <div class="number">
+            <strong class="strong">214</strong><span class="text">만</span>
+            <p class="description">중고 거래된 책</p>
+        </div>
+        <hr class="line">
+        <div class="number">
+            <strong class="strong">14</strong><span class="text">억</span>
+            <strong class="strong">4,406</strong><span class="text">만</span>
+            <p class="description">작성된 게시물</p>
+        </div>
+    </div>
+</section>
+<section class="section community">
+    <div class="item title">
+        전국 397개 캠퍼스<br><strong class="strong">재학생 커뮤니티 에브리타임!</strong>
+    </div>
+    <div class="item content">
+        학교 인증을 거친 재학생들의 안전한 대화를 위한 <strong>익명 시스템</strong>과<br>
+        학생들이 직접 게시판을 개설하여 운영하는 <strong>커뮤니티 플랫폼</strong>을 통해<br>
+        많은 대학교에서 가장 활발히 이용하는 재학생 커뮤니티로 자리잡았습니다.
+    </div>
+    <div class="item figure">
+        <div class="item">
+            <div class="img">
+                <img class="image" th:src="@{/root/images/icon.authorized.png}" alt="인증">
+            </div>
+            <p>철저한 학교 인증</p>
+        </div>
+        <div class="item">
+            <div class="img">
+                <img class="image" th:src="@{/root/images/icon.anonymous.png}" alt="익명">
+            </div>
+            <p>완벽한 익명 시스템</p>
+        </div>
+        <div class="item">
+            <div class="img">
+                <img class="image" th:src="@{/root/images/icon.users.png}" alt="재학생운영">
+            </div>
+            <p>재학생 운영 시스템</p>
+        </div>
+    </div>
+</section>
+<section class="section footer" th:include="~{fragments/footer.html :: footer}"></section>
+</body>
+</html>

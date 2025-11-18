@@ -1,0 +1,25 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<footer class="footer" th:fragment="footer">
+    <ul class="list">
+        <li class="item">
+            <a class="button" th:href="@{/page/service-agreement}">이용약관</a>
+            <a href="https://google.com" class="button">구글</a>
+        </li>
+        <li class="item">
+            <a class="button" th:href="@{/page/privacy}"><b>개인정보처리방침</b></a>
+        </li>
+        <li class="item">
+            <a class="button" th:href="@{/page/rules}">커뮤니티이용규칙</a>
+        </li>
+        <li class="item">
+            <a class="button" onclick="alert('공지사항 : 최고관리자계정의 게시글 - 구현x')">공지사항</a>
+        </li>
+        <li class="item">
+            <a class="button" th:href="@{/page/faq}">문의하기</a>
+        </li>
+        <li class="item">
+            <a class="button disabled" th:href="@{/}"><b>© 본 사이트는 포트폴리오를 위해 제작되었으며 모든 저작권은 에브리타임에 있습니다</b></a>
+        </li>
+    </ul>
+</footer>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<!--/*@thymesVar id="userEntity" type="dev.junghyeon.everytime.entities.member.UserEntity"*/-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>에브리타임</title>
+    <link rel="stylesheet" th:href="@{/root/stylesheets/common.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/header.css}">
+    <link rel="stylesheet" th:href="@{/page/stylesheets/page.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/footer.css}">
+    <script src="https://kit.fontawesome.com/5434c9456a.js" crossorigin="anonymous"></script>
+    <script defer th:src="@{/fragments/scripts/header.js}"></script>
+</head>
+<body>
+<th:block th:replace="~{fragments/header.html :: header('board', false)}"></th:block>
+<main class="main">
+    <div class="container">
+        <div class="title">개인정보처리방침</div>
+        <div class="content" th:each="num : ${#numbers.sequence(1,10)}">
+            <div class="subtitle" th:text="${num} + '. 방침명'"></div>
+            <div class="text" th:text="'방침내용'"></div>
+        </div>
+    </div>
+</main>
+<th:block th:replace="~{fragments/footer.html :: footer}"></th:block>
+</body>
+</html>

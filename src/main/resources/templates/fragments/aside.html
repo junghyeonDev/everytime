@@ -1,0 +1,159 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<aside class="aside" th:fragment="aside">
+    <form class="search-form" method="get" th:action="@{/bbs/search}" th:if="${#request != null && #request.getRequestURI() == '/'}">
+        <label class="label">
+            <input class="search-input" type="text" name="keyword" placeholder="전체 게시판의 글을 검색하세요!">
+            <i class="icon fa-solid fa-magnifying-glass"></i>
+        </label>
+    </form>
+    <section class="section live">
+        <div class="top stretch">
+            <a class="section-title">실시간 인기글</a>
+        </div>
+        <a class="content detail" th:each="realTimeArticle : ${realTimeArticles}" th:href="@{'/bbs/article/read/' + ${realTimeArticle.getIndex()}}">
+            <div class="title" th:if="${realTimeArticle.getTitle() != null}" th:text="${realTimeArticle.getTitle()}"></div>
+            <div class="content" th:text="${realTimeArticle.getContent()}"></div>
+            <div class="info">
+                <span class="board" th:text="${realTimeArticle.getBoardName()}"></span>
+                <span class="like">
+                    <i class="icon fa-regular fa-thumbs-up"></i>
+                    <span class="count" th:text="${realTimeArticle.getLikeCount()}"></span>
+                </span>
+                <span class="comment">
+                    <i class="fa-regular fa-comment"></i>
+                    <span class="count" th:text="${realTimeArticle.getCommentCount()}"></span>
+                </span>
+            </div>
+        </a>
+    </section>
+    <section class="section hot">
+        <div class="top stretch">
+            <a th:href="@{/bbs/hot-article}" class="section-title">HOT 게시물</a>
+            <a th:href="@{/bbs/hot-article}" class="more">더보기</a>
+        </div>
+        <a class="content" th:each="hotArticle : ${hotArticles}" th:href="@{'/bbs/article/read/' + ${hotArticle.getIndex()}}">
+            <span class="title" th:text="${hotArticle.getTitle()}"></span>
+            <span class="date" th:text="${T(dev.junghyeon.everytime.utils.DateUtil).format(hotArticle.getWrittenAt())}"></span>
+        </a>
+    </section>
+    <section class="section best">
+        <div class="top stretch">
+            <a th:href="@{/bbs/best-article}" class="section-title">BEST 게시판</a>
+            <a th:href="@{/bbs/best-article}" class="more">더보기</a>
+        </div>
+    </section>
+<!--    <section class="section news">-->
+<!--        <div class="top stretch">-->
+<!--            <a class="section-title">학교 소식</a>-->
+<!--        </div>-->
+<!--        <div class="content detail">-->
+<!--            <div class="content">내용내용내용내용내용내용내용내용내용내용내용내용내용내용내용내용</div>-->
+<!--            <div class="info">-->
+<!--                <span class="board">게시판이름</span>-->
+<!--                <span class="like">-->
+<!--                    <i class="icon fa-regular fa-thumbs-up"></i>-->
+<!--                    <span class="count">23</span>-->
+<!--                </span>-->
+<!--                <span class="comment">-->
+<!--                    <i class="fa-regular fa-comment"></i>-->
+<!--                    <span class="count">5</span>-->
+<!--                </span>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </section>-->
+    <section class="section lecture">
+        <div class="top stretch">
+            <a th:href="@{/lecture/review}" class="section-title">최근 강의평</a>
+            <a th:href="@{/lecture/review}" class="more">더보기</a>
+        </div>
+        <a class="content detail" onclick="alert('구현x')">
+            <span class="stars five">
+                <span class="star-container">
+                    <span class="stars gray">
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                    </span>
+                    <span class="stars yellow" th:style="${'width:' + (100/ 5 * 0) + '%;'}">
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                    </span>
+                </span>
+            </span>
+            <div class="title">강의1</div>
+            <div class="content">강의평가1</div>
+        </a>
+        <a class="content detail" onclick="alert('구현x')">
+            <span class="stars five">
+                <span class="star-container">
+                    <span class="stars gray">
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                    </span>
+                    <span class="stars yellow" th:style="${'width:' + (100/ 5 * 3) + '%;'}">
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                    </span>
+                </span>
+            </span>
+            <div class="title">강의2</div>
+            <div class="content">강의평가2</div>
+        </a>
+        <a class="content detail" onclick="alert('구현x')">
+            <span class="stars five">
+                <span class="star-container">
+                    <span class="stars gray">
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                    </span>
+                    <span class="stars yellow" th:style="${'width:' + (100/ 5 * 1) + '%;'}">
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                    </span>
+                </span>
+            </span>
+            <div class="title">강의3</div>
+            <div class="content">강의평가3</div>
+        </a>
+        <a class="content detail" onclick="alert('구현x')">
+            <span class="stars five">
+                <span class="star-container">
+                    <span class="stars gray">
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                    </span>
+                    <span class="stars yellow" th:style="${'width:' + (100/ 5 * 4) + '%;'}">
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                        <i class="star fa-solid fa-star"></i>
+                    </span>
+                </span>
+            </span>
+            <div class="title">강의4</div>
+            <div class="content">강의평가4</div>
+        </a>
+    </section>
+</aside>
+</html>

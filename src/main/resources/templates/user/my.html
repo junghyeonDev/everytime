@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<!--/*@thymesVar id="userEntity" type="dev.junghyeon.everytime.entities.member.UserEntity"*/-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>에브리타임</title>
+    <link rel="stylesheet" th:href="@{/root/stylesheets/common.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/header.css}">
+    <link rel="stylesheet" th:href="@{/user/stylesheets/my.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/footer.css}">
+    <script src="https://kit.fontawesome.com/5434c9456a.js" crossorigin="anonymous"></script>
+    <script defer th:src="@{/fragments/scripts/header.js}"></script>
+</head>
+<body>
+<th:block th:replace="~{fragments/header.html :: header('', false)}"></th:block>
+<main class="main">
+    <div class="container">
+        <div class="top">
+            <span class="title">내 정보</span>
+            <a th:href="@{/user/logout}" class="logout">로그아웃</a>
+        </div>
+        <div class="bottom">
+            <div class="image">
+                <i class="icon fa-solid fa-user"></i>
+            </div>
+            <div class="info">
+                <div class="text id" th:text="${userEntity.getId()}"></div>
+                <div class="text nickname" th:text="${userEntity.getNickname()}"></div>
+                <div class="text class" th:text="${userEntity.getCollege() + ' ' + userEntity.getStudentClass() + '학번'}"></div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="subtitle">계정</div>
+        <a class="link" onclick="alert('구현x')">학교 인증</a>
+        <a class="link" onclick="alert('구현x')">비밀번호 변경</a>
+        <a class="link" onclick="alert('구현x')">이메일 변경</a>
+    </div>
+    <div class="container">
+        <div class="subtitle">커뮤니티</div>
+        <a class="link" onclick="alert('구현x')">닉네임 설정</a>
+        <a class="link" onclick="alert('구현x')">이용 제한 내역</a>
+        <a class="link" onclick="alert('구현x')">게시판 관리</a>
+        <a th:href="@{/page/rules}" class="link">커뮤니티 이용규칙</a>
+    </div>
+    <div class="container">
+        <div class="subtitle">이용 안내</div>
+        <a th:href="@{/page/faq}" class="link">문의하기</a>
+        <a class="link" onclick="alert('공지사항 : 최고관리자계정의 게시글 - 구현x')">공지사항</a>
+        <a th:href="@{/page/service-agreement}" class="link">서비스 이용약관</a>
+        <a th:href="@{/page/privacy}" class="link">개인정보 처리방침</a>
+    </div>
+    <div class="container">
+        <div class="subtitle">기타</div>
+        <a class="link" onclick="alert('구현x')">정보 동의 설정</a>
+        <a class="link" onclick="alert('구현x')">회원 탈퇴</a>
+    </div>
+</main>
+<th:block th:replace="~{fragments/footer.html :: footer}"></th:block>
+</body>
+</html>

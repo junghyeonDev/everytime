@@ -1,0 +1,5 @@
+body > .main > .content > .article-container > .article > .info > .unscrap-button {
+    color: var(--global-color-gray1);
+    font-size: 0.75rem;
+    font-weight: 300;
+}

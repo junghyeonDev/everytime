@@ -1,0 +1,152 @@
+/* common.css */
+/* aside : body > .main > .aside */
+body > .main > .aside {
+    width: 20rem;
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+body > .main > .aside > .search-form {
+    width: 100%;
+}
+
+body > .main > .aside > .search-form > .label {
+    align-items: center;
+    border: var(--border);
+    border-width: 0.125rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.5rem;
+}
+
+body > .main > .aside > .search-form > .label > .search-input {
+    letter-spacing: -0.0625rem;
+}
+
+body > .main > .aside > .section {
+    width: 100%;
+    align-items: stretch;
+    background-color: var(--global-color-gray3);
+    border: var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-bottom: 0.25rem;
+}
+
+body > .main > .aside > .section > .content:hover {
+    background-color: var(--global-color-white);
+}
+
+body > .main > .aside > .section > .stretch {
+    align-items: stretch;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+body > .main > .aside > .section > * + * {
+    border-top: var(--border);
+}
+
+body > .main > .aside > .section > .top > .section-title {
+    color: var(--global-color-blue);
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin: 0.75rem;
+}
+
+body > .main > .aside > .section > .detail > .title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0.75rem;
+}
+
+body > .main > .aside > .section > .detail > .content {
+    color: var(--global-color-gray1);
+    font-size: 0.8rem;
+    margin: 0.5rem 0.75rem;
+}
+
+body > .main > .aside > .section > .detail > .info {
+    font-size: 0.8rem;
+    margin-left: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+body > .main > .aside > .section > .detail > .info > .board {
+    color: var(--global-color-gray2);
+    margin-right: 0.25rem;
+}
+
+body > .main > .aside > .section > .detail > .info > .like {
+    color: var(--global-color-red);
+}
+
+body > .main > .aside > .section > .detail > .info > .comment {
+    color: var(--global-color-sky);
+}
+
+body > .main > .aside > .section > .top > .more {
+    color: var(--global-color-gray2);
+    font-size: 0.75rem;
+    margin: 0.75rem;
+}
+
+body > .main > .aside > .section > .content:not(.detail) {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+body > .main > .aside > .section > .content:not(.detail) > .title {
+    margin: 0.75rem;
+}
+
+body > .main > .aside > .section > .content:not(.detail) > .date {
+    color: var(--global-color-gray2);
+    margin: 0.75rem;
+}
+
+body > .main > .aside > .section.news > .content > .content {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0.75rem;
+}
+
+body > .main > .aside > .section.lecture {
+    user-select: none;
+}
+
+body > .main > .aside > .section.lecture > .content > .stars {
+    color: rgb(205, 205, 205);
+    letter-spacing: -0.125rem;
+    display: flex;
+    margin-top: 0.5rem;
+    margin-left: 0.75rem;
+}
+
+body > .main > .aside > .section.lecture > .content > .stars > .star-container {
+    position: relative;
+}
+
+body > .main > .aside > .section.lecture > .content > .stars > .star-container > .stars {
+    display: inline-block;
+}
+
+body > .main > .aside > .section.lecture > .content > .stars > .star-container > .stars > .star {
+    font-size: 0.625rem;
+}
+
+body > .main > .aside > .section.lecture > .content > .stars > .star-container > .stars.yellow {
+    left: 0;
+    width: 80%;
+    color: var(--global-color-yellow);
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+}

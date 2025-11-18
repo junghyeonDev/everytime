@@ -1,0 +1,36 @@
+body > .main {
+    width: var(--content-max-width);
+    align-items: flex-start;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+body > .main > .container {
+    width: 50rem;
+    border: var(--border);
+    border-radius: 0.5rem;
+    box-sizing: border-box;
+    margin: 2rem 0;
+    padding: 1.5rem;
+}
+
+body > .main > .container > .title {
+    font-size: 1.375rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+body > .main > .container > .content + .content {
+    margin-top: 2.5rem;
+}
+
+body > .main > .container > .content > .subtitle {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+body > .main > .container > .content > .text {
+    color: var(--global-color-gray1);
+    margin-top: 0.5rem;
+}

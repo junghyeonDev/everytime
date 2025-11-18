@@ -1,0 +1,125 @@
+body {
+    width: 100vw;
+    height: 100vh;
+    margin: unset;
+    position: relative;
+}
+
+body > .container {
+    top: 50%;
+    left: 50%;
+    width: 22.5rem;
+    display: block;
+    position: absolute;
+    transform: translate(-50%,-60%);
+}
+
+body > .container > .logo {
+    align-items: end;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+body > .container > .logo > .link > .img {
+    width: 4rem;
+    height: 4rem;
+}
+
+body > .container > .logo > .phrase {
+    font-size: 1.125rem;
+    letter-spacing: -0.125rem;
+}
+
+body > .container > form > .text {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.75rem 0.5rem;
+    box-sizing: border-box;
+    border: var(--border);
+    font-size: 0.875rem;
+}
+
+body > .container > form > .login {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.75rem 0;
+    background-color: var(--global-color-red);
+    color: #FFFFFF;
+    text-align: center;
+    border: none;
+    font-size: 0.875rem;
+}
+
+body > .container > form > .login-footer {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+body > .container > form > .login-footer > .autologin {
+    align-items: center;
+    color: var(--global-color-gray2);
+    display: flex;
+    flex-direction: row;
+    font-size: 0.75rem;
+    justify-content: stretch;
+    padding: 0.5rem 0.5rem;
+}
+
+body > .container > form > .login-footer > .autologin > .input {
+    width: auto;
+    appearance: auto;
+    margin-right: 0.5rem;
+}
+
+body > .container > form > .login-footer > a:link,
+body > .container > form > .login-footer > a:visited {
+    padding: 0.5rem 0.5rem;
+    color: #444444;
+    font-size: 0.75rem;
+    text-decoration: none;
+}
+
+body > .container > form > .register {
+    margin-top: 1rem;
+    text-align: center;
+    color: var(--global-color-gray2);
+}
+
+body > .container > form > .register > a:link,
+body > .container > form > .register > a:visited{
+    text-decoration: none;
+    color: #C62917;
+}
+
+body > footer {
+    bottom: 0;
+    width: 100vw;
+    position: absolute;
+    display: block;
+}
+
+body > footer > ul {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+body > footer > ul {
+    background-color: var(--global-color-gray4);
+    padding: 1.25rem 0;
+}
+
+body > footer > ul > li {
+    padding: 0 0.5rem;
+}
+
+body > footer > ul > li > a:link,
+body > footer > ul > li > a:visited {
+    color: var(--global-color-gray1);
+    text-decoration: none;
+    font-size: 0.875rem;
+}

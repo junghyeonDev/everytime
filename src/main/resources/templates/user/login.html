@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>에브리타임</title>
+    <link rel="stylesheet" th:href="@{/root/stylesheets/common.css}">
+    <link rel="stylesheet" th:href="@{/user/stylesheets/login.css}">
+    <script th:if="${loginVo != null && loginVo.getResult().name().equals('DELETED')}">
+        alert('삭제된 계정입니다.\n\n고객센터로 문의해주시기 바랍니다.')
+        window.history.back();
+    </script>
+    <script th:if="${loginVo != null && loginVo.getResult().name().equals('SUSPENDED')}">
+        alert('정지된 계정입니다.\n\n고객센터로 문의해주시기 바랍니다.')
+        window.history.back();
+    </script>
+    <script th:if="${loginVo != null && loginVo.getResult().name().equals('FAILURE')}">
+        alert('이메일 혹은 비밀번호가 틀렸습니다.\n\n다시 시도해주세요.')
+        window.history.back();
+    </script>
+    <script th:if="${loginVo != null && loginVo.getResult().name().equals('SUCCESS')}">
+        window.location.href = '/';
+    </script>
+</head>
+<body>
+<div class="container">
+    <div class="logo">
+        <a class="link" th:href="@{/}">
+            <img class="img" th:src="@{/root/images/logo.png}" alt="에브리타임 로고">
+        </a>
+        <span class="phrase">지금 <b>에브리타임</b>을 시작하세요!</span>
+    </div>
+    <form th:action="@{/user/login (prev=${#request != null ? #request.getParameter('prev') : ''})}" method="post">
+        <input type="text" name="id" maxlength="20" class="text" placeholder="아이디">
+        <input type="password" name="password" maxlength="20" class="text" placeholder="비밀번호">
+        <input type="submit" value="로그인" class="login">
+        <div class="login-footer">
+            <label class="autologin">
+                <input class="input" type="checkbox" name="autologin">
+                <span>로그인 유지</span>
+            </label>
+            <a href="" onclick="alert('구현x')">아이디/비빌번호 찾기</a>
+        </div>
+        <div class="register">
+            <span class="phrase">에브리타임에 처음이신가요?</span>
+            <a th:href="@{/user/register}"><b>회원가입</b></a>
+        </div>
+    </form>
+</div>
+<footer>
+    <ul>
+        <li>
+            <a th:href="@{/page/service-agreement}">
+                이용약관
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/page/privacy}">
+                <b>개인정보처리방침</b>
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/page/faq}">
+                문의하기
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/}">
+                <b>© 본 사이트는 포트폴리오를 위해 제작되었으며 모든 저작권은 에브리타임에 있습니다</b>
+            </a>
+        </li>
+    </ul>
+</footer>
+</body>
+</html>

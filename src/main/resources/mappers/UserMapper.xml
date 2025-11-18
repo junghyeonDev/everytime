@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="dev.junghyeon.everytime.mappers.IUserMapper">
+    <insert id="insertSession"
+            parameterType="dev.junghyeon.everytime.entities.member.SessionEntity">
+        INSERT INTO `everytime_member`.`sessions` (`created_at`, `updated_at`, `expires_at`, `expired_flag`, `user_index`, `key`, `ua`)
+        VALUES (#{createdAt}, #{updatedAt}, #{expiresAt}, #{isExpired}, #{userIndex}, #{key}, #{ua})
+    </insert>
+
+    <insert id="insertUser"
+            parameterType="dev.junghyeon.everytime.entities.member.UserEntity">
+        INSERT INTO `everytime_member`.`users`
+            (`id`, `email`, `password`, `nickname`, `college`, `student_class`, `level`, `registered_at`, `modified_at`, `deleted_flag`, `suspended_flag`)
+        VALUES (#{id}, #{email}, #{password}, #{nickname}, #{college}, #{studentClass}, #{level}, #{registeredAt}, #{modifiedAt}, #{isDeleted}, #{isSuspended})
+    </insert>
+
+    <select id="selectCountByEmail"
+            resultType="_int">
+        SELECT COUNT(0)
+        FROM `everytime_member`.`users`
+        WHERE `email` = #{email}
+    </select>
+
+    <select id="selectCountById"
+            resultType="_int">
+        SELECT COUNT(0)
+        FROM `everytime_member`.`users`
+        WHERE `id` = #{id}
+    </select>
+
+    <select id="selectCountByNickname"
+            resultType="_int">
+        SELECT COUNT(0)
+        FROM `everytime_member`.`users`
+        WHERE `nickname` = #{nickname}
+    </select>
+
+    <select id="selectSessionByKeyAndUa"
+            resultType="dev.junghyeon.everytime.entities.member.SessionEntity">
+        SELECT `created_at`   AS `createdAt`,
+               `updated_at`   AS `updatedAt`,
+               `expires_at`   AS `expiresAt`,
+               `expired_flag` AS `isExpired`,
+               `user_index`   AS `userIndex`,
+               `key`          AS `key`,
+               `ua`           AS `ua`
+        FROM `everytime_member`.`sessions`
+        WHERE `key` = #{key}
+          AND `ua` = #{ua}
+          AND `expires_at` > NOW()
+          AND `expired_flag` = FALSE LIMIT 1
+    </select>
+
+    <select id="selectUser"
+            parameterType="dev.junghyeon.everytime.entities.member.UserEntity"
+            resultType="dev.junghyeon.everytime.entities.member.UserEntity">
+        SELECT `index`          AS `index`,
+               `id`             AS `id`,
+               `email`          AS `email`,
+               `password`       AS `password`,
+               `nickname`       AS `nickname`,
+               `college`        AS `college`,
+               `student_class`  AS `studentClass`,
+               `level`          AS `level`,
+               `registered_at`  AS `registeredAt`,
+               `modified_at`    AS `modifiedAt`,
+               `deleted_flag`   AS `isDeleted`,
+               `suspended_flag` AS `isSuspended`
+        FROM `everytime_member`.`users`
+        WHERE `id` = #{id}
+          AND `password` = #{password}
+    </select>
+
+    <select id="selectUserByIndex"
+            resultType="dev.junghyeon.everytime.entities.member.UserEntity">
+        SELECT `index`          AS `index`,
+               `id`             AS `id`,
+               `email`          AS `email`,
+               `password`       AS `password`,
+               `nickname`       AS `nickname`,
+               `college`        AS `college`,
+               `student_class`  AS `studentClass`,
+               `level`          AS `level`,
+               `registered_at`  AS `registeredAt`,
+               `modified_at`    AS `modifiedAt`,
+               `deleted_flag`   AS `isDeleted`,
+               `suspended_flag` AS `isSuspended`
+        FROM `everytime_member`.`users`
+        WHERE `index` = #{index}
+    </select>
+
+    <select id="selectUserColleges"
+            resultType="String">
+        SELECT `college` AS `college`
+        FROM `everytime_member`.`user_colleges`
+        ORDER BY `college`
+    </select>
+
+    <select id="selectUserCollegesForList"
+            resultType="dev.junghyeon.everytime.dtos.user.ListCollegeDto">
+        SELECT `college`.`college`     AS `college`,
+               COUNT(`user`.`college`) AS `userCount`
+        FROM `everytime_member`.`user_colleges` AS `college`
+                 LEFT JOIN `everytime_member`.`users` AS `user` ON `college`.`college` = `user`.`college`
+        GROUP BY `college`.`college`
+        ORDER BY `userCount` DESC, `college`.`college`
+    </select>
+
+    <select id="selectUserStudentClasses"
+            resultType="_int">
+        SELECT *
+        FROM `everytime_member`.`user_student_classes`
+    </select>
+
+    <update id="updateSession">
+        UPDATE `everytime_member`.`sessions`
+        SET `updated_at`   = #{updatedAt},
+            `expires_at`   = #{expiresAt},
+            `expired_flag` = #{isExpired}
+        WHERE `key` = #{key} LIMIT 1
+    </update>
+</mapper>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>에브리타임 - 에러</title>
+</head>
+<body>
+<div style="color: darkred"> ~~~~~~ 에브리타임 - 에러 / 나중엔 지워야하는 페이지 ~~~~~~</div>
+<!-- TODO : exception 이 일반 사용자에게는 보이지 않도록 아래 내용 없애야함 -->
+<!--/*@thymesVar id="exception" type="java.lang.Exception"*/-->
+<div th:if="${exception != null}" th:text="${exception != null ? T(org.apache.commons.lang3.exception.ExceptionUtils).getStackTrace(exception) : '???'}"></div>
+<div th:if="${exception == null}">exception == null</div>
+</body>
+</html>

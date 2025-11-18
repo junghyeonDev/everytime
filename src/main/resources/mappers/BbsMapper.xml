@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="dev.junghyeon.everytime.mappers.IBbsMapper">
+    <delete id="deleteArticle"
+            parameterType="dev.junghyeon.everytime.entities.bbs.ArticleEntity">
+        DELETE
+        FROM `everytime_bbs`.`articles`
+        WHERE `index` = #{index}
+        LIMIT 1
+    </delete>
+
+    <delete id="deleteLike"
+            parameterType="dev.junghyeon.everytime.entities.bbs.LikeEntity">
+        DELETE
+        FROM `everytime_bbs`.`likes`
+        WHERE `article_index` = #{articleIndex}
+          AND `comment_index` = #{commentIndex}
+          AND `user_index` = #{userIndex}
+        LIMIT 1
+    </delete>
+
+    <delete id="deleteScrap"
+            parameterType="dev.junghyeon.everytime.entities.bbs.ScrapEntity">
+        DELETE
+        FROM `everytime_bbs`.`scraps`
+        WHERE `article_index` = #{articleIndex}
+          AND `user_index` = #{userIndex}
+        LIMIT 1
+    </delete>
+
+    <insert id="insertArticle"
+            useGeneratedKeys="true"
+            keyColumn="index"
+            keyProperty="index"
+            parameterType="dev.junghyeon.everytime.entities.bbs.ArticleEntity">
+        INSERT INTO `everytime_bbs`.`articles` (`board_index`, `option_index`, `user_index`, `title`, `content`, `written_at`, `question_flag`, `anonymous_flag`)
+        VALUES (#{boardIndex}, #{optionIndex}, #{userIndex}, #{title}, #{content}, #{writtenAt}, #{isQuestion}, #{isAnonymous})
+    </insert>
+
+    <insert id="insertComment"
+            parameterType="dev.junghyeon.everytime.entities.bbs.CommentEntity"
+            useGeneratedKeys="true"
+            keyProperty="index"
+            keyColumn="index">
+        INSERT INTO `everytime_bbs`.`comments` (`parent_index`, `article_index`, `user_index`, `content`, `written_at`, `anonymous_flag`, `anonymous_order`, `deleted_flag`)
+        VALUES (#{parentIndex}, #{articleIndex}, #{userIndex}, #{content}, #{writtenAt}, #{isAnonymous}, #{anonymousOrder}, #{isDeleted});
+    </insert>
+
+    <insert id="insertLike"
+            parameterType="dev.junghyeon.everytime.entities.bbs.LikeEntity">
+        INSERT INTO `everytime_bbs`.`likes` (`article_index`, `comment_index`, `user_index`, `created_at`)
+        VALUES (#{articleIndex}, #{commentIndex}, #{userIndex}, #{createdAt})
+    </insert>
+
+    <insert id="insertScrap"
+            parameterType="dev.junghyeon.everytime.entities.bbs.ScrapEntity">
+        INSERT INTO `everytime_bbs`.`scraps` (`article_index`, `user_index`, `created_at`)
+        VALUES (#{articleIndex}, #{userIndex}, #{createdAt})
+    </insert>
+
+    <select id="selectAnonymousOrder"
+            resultType="_int">
+        SELECT IFNULL(MAX(`anonymous_order`), -1) AS `anonymousOrder`
+        FROM `everytime_bbs`.`comments`
+        WHERE `article_index` = #{articleIndex}
+          AND `user_index` = #{userIndex}
+    </select>
+
+    <select id="selectArticleByIndex"
+            resultType="dev.junghyeon.everytime.entities.bbs.ArticleEntity">
+        SELECT `index`          AS `index`,
+               `board_index`    AS `boardIndex`,
+               `option_index`   AS `optionIndex`,
+               `user_index`     AS `userIndex`,
+               `title`          AS `title`,
+               `content`        AS `content`,
+               `written_at`     AS `writtenAt`,
+               `question_flag`  AS `isQuestion`,
+               `anonymous_flag` AS `isAnonymous`
+        FROM `everytime_bbs`.`articles`
+        WHERE `index` = #{index}
+        LIMIT 1
+    </select>
+
+    <select id="selectArticleByIndexForDelete"
+            resultType="dev.junghyeon.everytime.entities.bbs.ArticleEntity">
+        SELECT `index`      AS `index`,
+               `user_index` AS `userIndex`
+        FROM `everytime_bbs`.`articles`
+        WHERE `index` = #{index}
+        LIMIT 1
+    </select>
+
+    <select id="selectArticlesByLikeCount"
+            resultType="dev.junghyeon.everytime.dtos.bbs.board.ListArticleDto">
+        SELECT `article`.`index`                        AS `index`,
+               `article`.`board_index`                  AS `boardIndex`,
+               `article`.`option_index`                 AS `optionIndex`,
+               `article`.`user_index`                   AS `userIndex`,
+               `article`.`title`                        AS `title`,
+               SUBSTR(`article`.`content`, 1, 30)       AS `content`,
+               `article`.`written_at`                   AS `writtenAt`,
+               `article`.`question_flag`                AS `isQuestion`,
+               `article`.`anonymous_flag`               AS `isAnonymous`,
+               `user`.`nickname`                        AS `userNickname`,
+               (SELECT COUNT(0)
+                FROM `everytime_bbs`.`comments` AS `comment`
+                WHERE `comment`.`article_index` = `article`.`index`
+                  AND `comment`.`deleted_flag` = FALSE) AS `commentCount`,
+               (SELECT COUNT(0)
+                FROM `everytime_bbs`.`likes` AS `like`
+                WHERE `like`.`article_index` = `article`.`index`
+                  AND `like`.`comment_index` = 0)       AS `likeCount`
+        FROM `everytime_bbs`.`articles` AS `article`
+                 LEFT JOIN `everytime_member`.`users` AS `user` ON `article`.`user_index` = `user`.`index`
+                 LEFT JOIN `everytime_bbs`.`boards` AS `board` ON `article`.`board_index` = `board`.`index`
+        WHERE (SELECT COUNT(0)
+               FROM `everytime_bbs`.`likes` AS `like`
+               WHERE `like`.`article_index` = `article`.`index`
+                 AND `like`.`comment_index` = 0) >= #{likeCount}
+          AND `board`.`college` = #{college}
+        GROUP BY `article`.`index`
+        ORDER BY `article`.`index` DESC
+        LIMIT #{count} OFFSET #{offset}
+    </select>
+
+    <select id="selectArticleCountForBoardList"
+            parameterType="dev.junghyeon.everytime.entities.bbs.BoardEntity"
+            resultType="_int">
+        SELECT COUNT(0) AS `count`
+        FROM `everytime_bbs`.`articles`
+        WHERE `board_index` = #{boardIndex}
+        <if test="optionIndex != 0">
+            AND `option_index` = #{optionIndex}
+        </if>
+    </select>
+
+    <select id="selectArticleCountForMyArticle"
+            parameterType="dev.junghyeon.everytime.entities.member.UserEntity"
+            resultType="_int">
+        SELECT COUNT(0) AS `count`
+        FROM `everytime_bbs`.`articles`
+        WHERE `user_index` = #{index}
+    </select>
+
+    <select id="selectArticleCountForMyCommentArticle"
+            parameterType="dev.junghyeon.everytime.entities.member.UserEntity"
+            resultType="_int">
+        SELECT COUNT(0) AS `count`
+        FROM (SELECT 0
+              FROM `everytime_bbs`.`comments`
+              WHERE `user_index` = #{index}
+              GROUP BY `article_index`) AS `sub`
+    </select>
+
+    <select id="selectArticleCountForMyScrap"
+            parameterType="dev.junghyeon.everytime.entities.member.UserEntity"
+            resultType="_int">
+        SELECT COUNT(0) AS `count`
+        FROM `everytime_bbs`.`scraps`
+        WHERE `user_index` = #{index}
+    </select>
+
+    <select id="selectArticlesForBoardList"
+            resultType="dev.junghyeon.everytime.dtos.bbs.board.ListArticleDto">
+        SELECT `article`.`index` AS `index`,
+        `article`.`board_index` AS `boardIndex`,
+        `article`.`option_index` AS `optionIndex`,
+        `article`.`user_index` AS `userIndex`,
+        `article`.`title` AS `title`,
+        SUBSTR(`article`.`content`, 1, 30) AS `content`,
+        `article`.`written_at` AS `writtenAt`,
+        `article`.`question_flag` AS `isQuestion`,
+        `article`.`anonymous_flag` AS `isAnonymous`,
+        `user`.`nickname` AS `userNickname`,
+        (SELECT COUNT(0)
+        FROM `everytime_bbs`.`comments` AS `comment`
+        WHERE `comment`.`article_index` = `article`.`index`
+        AND `comment`.`deleted_flag` = FALSE) AS `commentCount`,
+        (SELECT COUNT(0)
+        FROM `everytime_bbs`.`likes` AS `like`
+        WHERE `like`.`article_index` = `article`.`index`
+        AND `like`.`comment_index` = 0) AS `likeCount`
+        FROM `everytime_bbs`.`articles` AS `article`
+        LEFT JOIN `everytime_member`.`users` AS `user` ON `article`.`user_index` = `user`.`index`
+        WHERE `board_index` = #{boardIndex}
+        <if test="optionIndex != 0">
+            AND `option_index` = #{optionIndex}
+        </if>
+        GROUP BY `article`.`index`
+        ORDER BY `article`.`index` DESC
+        LIMIT #{count} OFFSET #{offset}
+    </select>
+
+    <select id="selectArticlesForMyArticle"
+            resultType="dev.junghyeon.everytime.dtos.bbs.board.ListArticleDto">
+        SELECT `article`.`index`                        AS `index`,
+               `article`.`board_index`                  AS `boardIndex`,
+               `article`.`option_index`                 AS `optionIndex`,
+               `article`.`user_index`                   AS `userIndex`,
+               `article`.`title`                        AS `title`,
+               SUBSTR(`article`.`content`, 1, 30)       AS `content`,
+               `article`.`written_at`                   AS `writtenAt`,
+               `article`.`question_flag`                AS `isQuestion`,
+               `article`.`anonymous_flag`               AS `isAnonymous`,
+               `user`.`nickname`                        AS `userNickname`,
+               (SELECT COUNT(0)
+                FROM `everytime_bbs`.`comments` AS `comment`
+                WHERE `comment`.`article_index` = `article`.`index`
+                  AND `comment`.`deleted_flag` = FALSE) AS `commentCount`,
+               (SELECT COUNT(0)
+                FROM `everytime_bbs`.`likes` AS `like`
+                WHERE `like`.`article_index` = `article`.`index`
+                  AND `like`.`comment_index` = 0)       AS `likeCount`
+        FROM `everytime_bbs`.`articles` AS `article`
+                 LEFT JOIN `everytime_member`.`users` AS `user` ON `article`.`user_index` = `user`.`index`
+        WHERE `user_index` = #{userIndex}
+        GROUP BY `article`.`index`
+        ORDER BY `article`.`index` DESC
+        LIMIT #{count} OFFSET #{offset}
+    </select>
+
+    <select id="selectArticlesForMyCommentArticle"
+            resultType="dev.junghyeon.everytime.dtos.bbs.board.ListArticleDto">
+        SELECT `article`.`index`                        AS `index`,
+               `article`.`board_index`                  AS `boardIndex`,
+               `article`.`option_index`                 AS `optionIndex`,
+               `article`.`user_index`                   AS `userIndex`,
+               `article`.`title`                        AS `title`,
+               SUBSTR(`article`.`content`, 1, 30)       AS `content`,
+               `article`.`written_at`                   AS `writtenAt`,
+               `article`.`question_flag`                AS `isQuestion`,
+               `article`.`anonymous_flag`               AS `isAnonymous`,
+               `user`.`nickname`                        AS `userNickname`,
+               (SELECT COUNT(0)
+                FROM `everytime_bbs`.`comments` AS `comment`
+                WHERE `comment`.`article_index` = `article`.`index`
+                  AND `comment`.`deleted_flag` = FALSE) AS `commentCount`,
+               (SELECT COUNT(0)
+                FROM `everytime_bbs`.`likes` AS `like`
+                WHERE `like`.`article_index` = `article`.`index`
+                  AND `like`.`comment_index` = 0)       AS `likeCount`
+        FROM `everytime_bbs`.`articles` AS `article`
+                 LEFT JOIN `everytime_member`.`users` AS `user` ON `article`.`user_index` = `user`.`index`
+                 LEFT JOIN `everytime_bbs`.comments AS `comment` on `article`.`index` = `comment`.`article_index`
+        WHERE `comment`.`user_index` = #{userIndex}
+        GROUP BY `article`.`index`
+        ORDER BY `article`.`index` DESC
+        LIMIT #{count} OFFSET #{offset}
+    </select>
+
+    <select id="selectArticlesForMyScrap"
+            resultType="dev.junghyeon.everytime.dtos.bbs.board.ListArticleDto">
+        SELECT `article`.`index`                        AS `index`,
+               `article`.`board_index`                  AS `boardIndex`,
+               `article`.`option_index`                 AS `optionIndex`,
+               `article`.`user_index`                   AS `userIndex`,
+               `article`.`title`                        AS `title`,
+               SUBSTR(`article`.`content`, 1, 30)       AS `content`,
+               `article`.`written_at`                   AS `writtenAt`,
+               `article`.`question_flag`                AS `isQuestion`,
+               `article`.`anonymous_flag`               AS `isAnonymous`,
+               `user`.`nickname`                        AS `userNickname`,
+               (SELECT COUNT(0)
+                FROM `everytime_bbs`.`comments` AS `comment`
+                WHERE `comment`.`article_index` = `article`.`index`
+                  AND `comment`.`deleted_flag` = FALSE) AS `commentCount`,
+               (SELECT COUNT(0)
+                FROM `everytime_bbs`.`likes` AS `like`
+                WHERE `like`.`article_index` = `article`.`index`
+                  AND `like`.`comment_index` = 0)       AS `likeCount`
+        FROM `everytime_bbs`.`articles` AS `article`
+                 LEFT JOIN `everytime_member`.`users` AS `user` ON `article`.`user_index` = `user`.`index`
+                 LEFT JOIN `everytime_bbs`.scraps AS `scraps` on `article`.`index` = `scraps`.`article_index`
+        WHERE `scraps`.`user_index` = #{userIndex}
+        ORDER BY `scraps`.`created_at` DESC
+        LIMIT #{count} OFFSET #{offset}
+    </select>
+
+    <select id="selectBoardByIdAndCollege"
+            resultType="dev.junghyeon.everytime.entities.bbs.BoardEntity">
+        SELECT `index`           AS `index`,
+               `id`              AS `id`,
+               `name`            AS `name`,
+               `college`         AS `college`,
+               `type_index`      AS `typeIndex`,
+               `sub_board_index` AS `subBoardIndex`,
+               `list_level`      AS `listLevel`,
+               `read_level`      AS `readLevel`,
+               `write_level`     AS `writeLevel`,
+               `comment_level`   AS `commentLevel`,
+               `untitled_flag`   AS `isUntitled`
+        FROM `everytime_bbs`.`boards`
+        WHERE `id` = #{id}
+          AND `college` = #{college}
+        LIMIT 1
+    </select>
+
+    <select id="selectBoardByIndex"
+            resultType="dev.junghyeon.everytime.entities.bbs.BoardEntity">
+        SELECT `index`           AS `index`,
+               `id`              AS `id`,
+               `name`            AS `name`,
+               `college`         AS `college`,
+               `type_index`      AS `typeIndex`,
+               `sub_board_index` AS `subBoardIndex`,
+               `list_level`      AS `listLevel`,
+               `read_level`      AS `readLevel`,
+               `write_level`     AS `writeLevel`,
+               `comment_level`   AS `commentLevel`,
+               `untitled_flag`   AS `isUntitled`
+        FROM `everytime_bbs`.`boards`
+        WHERE `index` = #{index}
+        LIMIT 1
+    </select>
+
+    <select id="selectBoardsByTypeIndex"
+            resultType="dev.junghyeon.everytime.entities.bbs.BoardEntity">
+        SELECT `index`           AS `index`,
+               `id`              AS `id`,
+               `name`            AS `name`,
+               `college`         AS `college`,
+               `type_index`      AS `typeIndex`,
+               `sub_board_index` AS `subBoardIndex`,
+               `list_level`      AS `listLevel`,
+               `read_level`      AS `readLevel`,
+               `write_level`     AS `writeLevel`,
+               `comment_level`   AS `commentLevel`,
+               `untitled_flag`   AS `isUntitled`
+        FROM `everytime_bbs`.`boards`
+        WHERE `type_index` = #{typeIndex}
+          AND `college` = #{college}
+    </select>
+
+    <select id="selectBoardsForPreview"
+            resultType="dev.junghyeon.everytime.entities.bbs.BoardEntity">
+        SELECT `index`           AS `index`,
+               `id`              AS `id`,
+               `name`            AS `name`,
+               `college`         AS `college`,
+               `type_index`      AS `typeIndex`,
+               `sub_board_index` AS `subBoardIndex`,
+               `list_level`      AS `listLevel`,
+               `read_level`      AS `readLevel`,
+               `write_level`     AS `writeLevel`,
+               `comment_level`   AS `commentLevel`,
+               `untitled_flag`   AS `isUntitled`
+        FROM `everytime_bbs`.`boards`
+        WHERE `college` = #{college}
+          AND (`type_index` = 1 OR `type_index` = 2)
+        ORDER BY `index`
+    </select>
+
+    <select id="selectCommentByIndex"
+            resultType="dev.junghyeon.everytime.entities.bbs.CommentEntity">
+        SELECT `index`           AS `index`,
+               `parent_index`    AS `parentIndex`,
+               `article_index`   AS `articleIndex`,
+               `user_index`      AS `userIndex`,
+               `content`         AS `content`,
+               `written_at`      AS `writtenAt`,
+               `anonymous_flag`  AS `isAnonymous`,
+               `anonymous_order` AS `anonymousOrder`,
+               `deleted_flag`    AS `isDeleted`
+        FROM `everytime_bbs`.`comments`
+        WHERE `index` = #{index}
+    </select>
+
+    <select id="selectCommentCountForArticleRead"
+            resultType="_int">
+        SELECT COUNT(0) AS `likeCount`
+        FROM `everytime_bbs`.`comments`
+        WHERE `article_index` = #{articleIndex}
+    </select>
+
+    <select id="selectCommentsForArticleRead"
+            resultType="dev.junghyeon.everytime.dtos.bbs.article.ReadCommentDto">
+        SELECT `comment`.`index`                                  AS `index`,
+               `comment`.`parent_index`                           AS `parentIndex`,
+               `comment`.`article_index`                          AS `articleIndex`,
+               `comment`.`user_index`                             AS `userIndex`,
+               `comment`.`content`                                AS `content`,
+               `comment`.`written_at`                             AS `writtenAt`,
+               `comment`.`anonymous_flag`                         AS `isAnonymous`,
+               `comment`.`anonymous_order`                        AS `anonymousOrder`,
+               `comment`.`deleted_flag`                           AS `isDeleted`,
+               `user`.`nickname`                                  AS `userNickname`,
+               (SELECT COUNT(0)
+                FROM `everytime_bbs`.`likes` AS `like`
+                WHERE `like`.`article_index` = #{articleIndex}
+                  AND `like`.`comment_index` = `comment`.`index`) AS `likeCount`
+        FROM `everytime_bbs`.`comments` AS `comment`
+                 LEFT JOIN `everytime_member`.`users` AS `user` ON `comment`.`user_index` = `user`.`index`
+        WHERE `comment`.`article_index` = #{articleIndex}
+          AND `comment`.`deleted_flag` = FALSE
+        ORDER BY IF(`parent_index` = 0, `comment`.`index`, `parent_index`), `comment`.`index`
+    </select>
+
+    <select id="selectHotArticles"
+            resultType="dev.junghyeon.everytime.entities.bbs.ArticleEntity">
+        SELECT `article`.`index`          AS `index`,
+               `article`.`board_index`    AS `boardIndex`,
+               `article`.`option_index`   AS `optionIndex`,
+               `article`.`user_index`     AS `userIndex`,
+               `article`.`title`          AS `title`,
+               SUBSTR(`content`, 1, 30)   AS `content`,
+               `article`.`written_at`     AS `writtenAt`,
+               `article`.`question_flag`  AS `isQuestion`,
+               `article`.`anonymous_flag` AS `isAnonymous`
+        FROM `everytime_bbs`.`articles` AS `article`
+                 LEFT JOIN `everytime_bbs`.`boards` AS `board` ON `article`.`board_index` = `board`.`index`
+        WHERE (SELECT COUNT(0)
+               FROM `everytime_bbs`.`likes` AS `like`
+               WHERE `like`.`article_index` = `article`.`index`
+                 AND `like`.`comment_index` = 0) >= #{likeCount}
+          AND `board`.`college` = #{college}
+        ORDER BY `index` DESC
+        LIMIT 4
+    </select>
+
+    <select id="selectLikeCount"
+            parameterType="dev.junghyeon.everytime.entities.bbs.LikeEntity"
+            resultType="_int">
+        SELECT COUNT(0)
+        FROM `everytime_bbs`.`likes`
+        WHERE `article_index` = #{articleIndex}
+          AND `comment_index` = #{commentIndex}
+          AND `user_index` = #{userIndex}
+    </select>
+
+    <select id="selectLikeCountForArticleRead"
+            resultType="_int">
+        SELECT COUNT(0) AS `likeCount`
+        FROM `everytime_bbs`.`likes`
+        WHERE `article_index` = #{articleIndex}
+          AND `comment_index` = 0
+    </select>
+
+    <select id="selectNewAnonymousOrder"
+            resultType="_int">
+        SELECT IFNULL(MAX(`anonymous_order`) + 1, 1) AS `count`
+        FROM `everytime_bbs`.`comments`
+        WHERE `article_index` = #{articleIndex};
+    </select>
+
+    <select id="selectOptionsBySubBoardIndex"
+            resultType="dev.junghyeon.everytime.entities.bbs.OptionEntity">
+        SELECT `index`           AS `index`,
+               `sub_board_index` AS `subBoardIndex`,
+               `text`            AS `text`
+        FROM `everytime_bbs`.`options`
+        WHERE `sub_board_index` = #{subBoardIndex}
+        ORDER BY `index`
+    </select>
+
+    <select id="selectRealTimeArticles"
+            resultType="dev.junghyeon.everytime.dtos.bbs.article.RealTimeArticleDto">
+        SELECT `article`.`index`                        AS `index`,
+               `article`.`board_index`                  AS `boardIndex`,
+               `article`.`option_index`                 AS `optionIndex`,
+               `article`.`user_index`                   AS `userIndex`,
+               `article`.`title`                        AS `title`,
+               SUBSTR(`article`.`content`, 1, 30)       AS `content`,
+               `article`.`written_at`                   AS `writtenAt`,
+               `article`.`question_flag`                AS `isQuestion`,
+               `article`.`anonymous_flag`               AS `isAnonymous`,
+               `board`.`name`                           AS `boardName`,
+               (SELECT COUNT(0)
+                FROM `everytime_bbs`.`comments` AS `comment`
+                WHERE `comment`.`article_index` = `article`.`index`
+                  AND `comment`.`deleted_flag` = FALSE) AS `commentCount`,
+               (SELECT COUNT(0)
+                FROM `everytime_bbs`.`likes` AS `like`
+                WHERE `like`.`article_index` = `article`.`index`
+                  AND `like`.`comment_index` = 0)       AS `likeCount`
+        FROM `everytime_bbs`.`articles` AS `article`
+                 LEFT JOIN `everytime_bbs`.`boards` AS `board` ON `article`.`board_index` = `board`.`index`
+        WHERE `written_at` > DATE_SUB(now(), INTERVAL 1 DAY)
+          AND `board`.`college` = #{college}
+        ORDER BY `likeCount` + `commentCount` DESC
+        LIMIT 2
+    </select>
+
+    <select id="selectScrapCount"
+            parameterType="dev.junghyeon.everytime.entities.bbs.ScrapEntity"
+            resultType="_int">
+        SELECT COUNT(0) AS `count`
+        FROM `everytime_bbs`.`scraps`
+        WHERE `article_index` = #{articleIndex}
+          AND `user_index` = #{userIndex}
+    </select>
+
+    <select id="selectScrapCountForArticleRead"
+            resultType="_int">
+        SELECT COUNT(0) AS `likeCount`
+        FROM `everytime_bbs`.`scraps`
+        WHERE `article_index` = #{articleIndex}
+    </select>
+
+    <update id="updateComment"
+            parameterType="dev.junghyeon.everytime.entities.bbs.CommentEntity">
+        UPDATE `everytime_bbs`.`comments`
+        SET `deleted_flag` = #{isDeleted}
+        WHERE `index` = #{index}
+        LIMIT 1
+    </update>
+</mapper>

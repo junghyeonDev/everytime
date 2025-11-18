@@ -1,0 +1,19 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<a class="article titled" th:if="${article.getTitle() != null}" th:fragment="article (article)" th:href="@{'/bbs/article/read/' + ${article.getIndex()}(p=${boardListVo.getRequestPage()})}">
+    <div class="title" th:text="${article.getTitle()}"></div>
+    <div class="content" th:text="${article.getContent()}"></div>
+    <div class="info">
+        <span rel="article-index" hidden th:text="${article.getIndex()}"></span>
+        <span class="date" th:text="${T(dev.junghyeon.everytime.utils.DateUtil).format(article.getWrittenAt())}"></span>
+        <span class="writer" th:text="${article.isAnonymous() ? '익명' : article.getUserNickname()}"></span>
+        <span class="spring"></span>
+        <span class="like">
+            <i class="icon fa-regular fa-thumbs-up"></i>
+            <span class="count" th:text="${article.getLikeCount()}"></span>
+        </span>
+        <span class="comment">
+            <i class="fa-regular fa-comment"></i>
+            <span class="count" th:text="${article.getCommentCount()}"></span>
+        </span>
+    </div>
+</a>

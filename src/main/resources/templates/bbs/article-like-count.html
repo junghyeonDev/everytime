@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>에브리타임</title>
+    <link rel="stylesheet" th:href="@{/root/stylesheets/common.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/header.css}">
+    <link rel="stylesheet" th:href="@{/bbs/stylesheets/board.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/aside.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/footer.css}">
+    <script th:if="${boardListVo == null}">
+        alert('부적절한 접근입니다.');
+        window.history.back();
+    </script>
+    <script th:if="${boardListVo.getResult().name().equals('FAILURE')}">
+        alert('알 수 없는 이유로 게시글을 읽어오지 못했습니다.\n\n잠시 후 다시 시도해주세요.');
+        window.history.back();
+    </script>
+    <script src="https://kit.fontawesome.com/5434c9456a.js" crossorigin="anonymous"></script>
+    <script defer th:src="@{/fragments/scripts/header.js}"></script>
+</head>
+<body>
+<th:block th:replace="~{fragments/header.html :: header('board', true)}"></th:block>
+<main class="main">
+    <section class="content">
+        <a class="board" th:href="${#request.getRequestURI()}">
+            <span th:if="${type.equals('hot')}">HOT 게시판</span>
+            <div th:if="${type.equals('hot')}" class="text">공감 10개를 받으면 HOT 게시물로 자동 선정됩니다.</div>
+            <span th:if="${type.equals('best')}">BEST 게시판</span>
+            <div th:if="${type.equals('best')}" class="text">공감을 100개 이상 받은 게시물 랭킹입니다.</div>
+        </a>
+        <div class="article-container">
+            <div class="no-article" th:if="${boardListVo.getArticles().size() == 0}">
+                게시글이 존재하지 않습니다.
+            </div>
+            <th:block th:each="article : ${boardListVo.getArticles()}">
+                <th:block th:replace="~{bbs/fragments/article-titled.html :: article (${article})}"></th:block>
+                <th:block th:replace="~{bbs/fragments/article-untitled.html :: article (${article})}"></th:block>
+            </th:block>
+        </div>
+        <div class="content-foot">
+            <a class="button" th:if="${boardListVo.getMinPage() < boardListVo.getRequestPage()}" th:href="@{'/bbs/hot-article/' + ${boardListVo.getRequestPage() - 1}}" target="_self">&lt; 이전</a>
+            <a class="button" th:if="${boardListVo.getRequestPage() < boardListVo.getMaxPage()}" th:href="@{'/bbs/hot-article/' + ${boardListVo.getRequestPage() + 1}}" target="_self">다음 &gt;</a>
+        </div>
+    </section>
+    <th:block th:replace="~{fragments/aside.html :: aside}"></th:block>
+</main>
+<th:block th:replace="~{fragments/footer.html :: footer}"></th:block>
+</body>
+</html>

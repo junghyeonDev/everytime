@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>에브리타임</title>
+    <link rel="stylesheet" th:href="@{/root/stylesheets/common.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/header.css}">
+    <link rel="stylesheet" th:href="@{/bbs/stylesheets/board.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/aside.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/footer.css}">
+    <script th:if="${boardListVo == null}">
+        alert('부적절한 접근입니다.');
+        window.history.back();
+    </script>
+    <script th:if="${boardListVo.getResult().name().equals('NOT_FOUND')}">
+        alert('존재하지 않는 게시판입니다.');
+        window.history.back();
+    </script>
+    <script th:if="${boardListVo.getResult().name().equals('NOT_ALLOWED')}">
+        alert('게시판을 확인할 권한이 없습니다.');
+        window.history.back();
+    </script>
+    <script src="https://kit.fontawesome.com/5434c9456a.js" crossorigin="anonymous"></script>
+    <script defer th:src="@{/fragments/scripts/header.js}"></script>
+    <script defer th:src="@{/bbs/scripts/board.js}"></script>
+</head>
+<body>
+<th:block th:replace="~{fragments/header.html :: header('board', true)}"></th:block>
+<main class="main">
+    <section class="content">
+        <span hidden rel="board-index" th:text="${boardListVo.getIndex()}"></span>
+        <a class="board" th:href="${#request.getRequestURI()}" th:text="${boardListVo.getName()}"></a>
+        <div class="option-container" th:if="${options.length > 1}">
+            <a th:class="${optionIndex == 0 ? 'option selected' : 'option'}" data-option-index="0" th:href="${#request.getRequestURI() + '?optionIndex=0'}">전체</a>
+            <a th:class="${optionIndex == option.getIndex() ? 'option selected' : 'option'}" th:each="option : ${options}" th:data-option-index="${option.getIndex()}" th:text="${option.getText()}" th:href="${#request.getRequestURI() + '?optionIndex=' + option.getIndex()}">팝니다</a>
+        </div>
+        <div class="write" rel="write-button" th:if="${userEntity.getLevel() <= boardListVo.getWriteLevel()}">
+            <span class="placeholder">새 글을 작성해주세요!</span>
+            <form class="write-form" id="write-form" method="post" th:action="@{/bbs/article/write}">
+                <div class="option-input" th:if="${options.length > 1}">
+                    <label class="label" th:each="option : ${options}"><input class="input" type="radio" name="optionIndex" th:value="${option.getIndex()}" th:text="${option.getText()}" th:checked="${optionStat.index == 0}"/></label>
+                </div>
+                <input class="title" type="text" name="title" placeholder="글 제목" th:if="${!boardListVo.isUntitled()}">
+                <div class="wrap">
+                    <input type="hidden" name="optionIndex" th:if="${options.length == 1}" th:value="${options[0].getIndex()}">
+                    <input type="hidden" name="optionIndex" th:value="${1}" th:if="${options.length <= 1}">
+                    <input type="hidden" name="boardIndex" th:value="${boardListVo.getIndex()}">
+                    <textarea class="content" type="text" name="content" placeholder="에브리타임은 누구나 기분 좋게 참여할 수 있는 커뮤니티를 만들기 위해 커뮤니티 이용규칙을 제정하여 운영하고 있습니다. 위반 시 게시물이 삭제되고 서비스 이용이 일정 기간 제한될 수 있습니다.
+
+아래는 이 게시판에 해당하는 핵심 내용에 대한 요약 사항이며, 게시물 작성 전 커뮤니티 이용규칙 전문을 반드시 확인하시기 바랍니다.
+
+※ 정치·사회 관련 행위 금지
+- 국가기관, 정치 관련 단체, 언론, 시민단체에 대한 언급 혹은 이와 관련한 행위
+- 정책·외교 또는 정치·정파에 대한 의견, 주장 및 이념, 가치관을 드러내는 행위
+- 성별, 종교, 인종, 출신, 지역, 직업, 이념 등 사회적 이슈에 대한 언급 혹은 이와 관련한 행위
+- 위와 같은 내용으로 유추될 수 있는 비유, 은어 사용 행위
+* 해당 게시물은 시사·이슈 게시판에만 작성 가능합니다.
+
+※ 홍보 및 판매 관련 행위 금지
+- 영리 여부와 관계 없이 사업체·기관·단체·개인에게 직간접적으로 영향을 줄 수 있는 게시물 작성 행위
+- 위와 관련된 것으로 의심되거나 예상될 수 있는 바이럴 홍보 및 명칭·단어 언급 행위
+* 해당 게시물은 홍보게시판에만 작성 가능합니다.
+
+※ 그 밖의 규칙 위반
+- 타인의 권리를 침해하거나 불쾌감을 주는 행위
+- 범죄, 불법 행위 등 법령을 위반하는 행위
+- 욕설, 비하, 차별, 혐오, 자살, 폭력 관련 내용을 포함한 게시물 작성 행위
+- 음란물, 성적 수치심을 유발하는 행위
+- 스포일러, 공포, 속임, 놀라게 하는 행위"></textarea>
+                </div>
+                <div class="input-container">
+                    <span class="label-container">
+                        <label class="label question" th:if="${options.length == 1 && options[0].getIndex() != 2}">
+                            <input class="checkbox" name="question" type="checkbox">
+                            <i class="icon fa-solid fa-check"></i>
+                            <span class="text">질문</span>
+                        </label>
+                        <label class="label anonymous">
+                            <input class="checkbox" name="anonymous" type="checkbox">
+                            <i class="icon fa-solid fa-check"></i>
+                            <span class="text">익명</span>
+                        </label>
+                    </span>
+                    <label class="submit">
+                        <input class="submit-button" type="submit" value="">
+                        <i class="icon fa-solid fa-pen"></i>
+                    </label>
+                </div>
+            </form>
+        </div>
+        <div class="article-container">
+            <div class="no-article" th:if="${boardListVo.getArticles().size() == 0}">
+                게시글이 존재하지 않습니다.
+            </div>
+            <th:block th:each="article : ${boardListVo.getArticles()}">
+                <th:block th:replace="~{bbs/fragments/article-titled.html :: article (${article})}"></th:block>
+                <th:block th:replace="~{bbs/fragments/article-untitled.html :: article (${article})}"></th:block>
+            </th:block>
+        </div>
+        <div class="content-foot">
+            <a class="button" th:if="${boardListVo.getMinPage() < boardListVo.getRequestPage()}" th:href="@{'/bbs/board/list/' + ${boardListVo.getId()} + '/' + ${boardListVo.getRequestPage() - 1}}" target="_self">&lt; 이전</a>
+            <form class="search-form" th:action="@{'/bbs/board/search/' + ${boardListVo.getId()}}" th:if="${boardListVo.getMinPage() >= boardListVo.getRequestPage()}">
+                <label class="label">
+                    <span hidden>검색 기준</span>
+                    <select class="criteria" name="criteria">
+                        <option value="title">제목</option>
+                        <option value="all" selected>제목 + 내용</option>
+                        <option value="writer">작성자</option>
+                    </select>
+                </label>
+                <label class="label">
+                    <span hidden>검색어</span>
+                    <input class="search-input" maxlength="50" name="keyword" placeholder="검색어를 입력하세요." type="text">
+                    <i class="icon fa-solid fa-magnifying-glass"></i>
+                </label>
+                <input class="submit" type="submit" value="">
+            </form>
+            <a class="button" th:if="${boardListVo.getRequestPage() < boardListVo.getMaxPage()}" th:href="@{'/bbs/board/list/' + ${boardListVo.getId()} + '/' + ${boardListVo.getRequestPage() + 1}}" target="_self">다음 &gt;</a>
+        </div>
+    </section>
+    <th:block th:replace="~{fragments/aside.html :: aside}"></th:block>
+</main>
+<th:block th:replace="~{fragments/footer.html :: footer}"></th:block>
+</body>
+</html>

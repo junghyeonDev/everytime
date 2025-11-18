@@ -1,0 +1,8 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<div class="board titled" th:fragment="preview (preview)" th:if="${!preview.getLeft().isUntitled()}" >
+    <a th:href="@{'/bbs/board/list/' + ${preview.getLeft().getId()}}" class="link name" th:text="${preview.getLeft().getName()}"></a>
+    <a class="article" th:each="article : ${preview.getRight()}" th:href="@{'/bbs/article/read/' + ${article.getIndex()}}">
+        <span class="text" th:text="${article.getTitle()}"></span>
+        <span class="date" th:text="${T(dev.junghyeon.everytime.utils.DateUtil).format(article.getWrittenAt())}"></span>
+    </a>
+</div>

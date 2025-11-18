@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>에브리타임</title>
+    <link rel="stylesheet" th:href="@{/root/stylesheets/common.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/header.css}">
+    <link rel="stylesheet" th:href="@{/bbs/stylesheets/board.css}">
+    <link rel="stylesheet" th:href="@{/user/stylesheets/my-scrap.css}" th:if="${myCase.name().equals('MY_SCRAP')}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/aside.css}">
+    <link rel="stylesheet" th:href="@{/fragments/stylesheets/footer.css}">
+    <script th:if="${boardListVo == null}">
+        alert('부적절한 접근입니다.');
+        window.history.back();
+    </script>
+    <script th:if="${boardListVo.getResult().name().equals('FAILURE')}">
+        alert('알 수 없는 이유로 게시글을 읽어오지 못했습니다.\n\n잠시 후 다시 시도해주세요.');
+        window.history.back();
+    </script>
+    <script src="https://kit.fontawesome.com/5434c9456a.js" crossorigin="anonymous"></script>
+    <script defer th:src="@{/fragments/scripts/header.js}"></script>
+    <script defer th:src="@{/bbs/scripts/board.js}"></script>
+    <script defer th:src="@{/user/scripts/my-scrap.js}" th:if="${myCase.name().equals('MY_SCRAP')}"></script>
+</head>
+<body>
+<th:block th:replace="~{fragments/header.html :: header('board', true)}"></th:block>
+<main class="main">
+    <section class="content">
+        <a class="board" th:if="${myCase.name().equals('MY_ARTICLE')}" th:href="${#request.getRequestURI()}">내가 쓴 글</a>
+        <a class="board" th:if="${myCase.name().equals('MY_COMMENT_ARTICLE')}" th:href="${#request.getRequestURI()}">댓글 단 글</a>
+        <a class="board" th:if="${myCase.name().equals('MY_SCRAP')}" th:href="${#request.getRequestURI()}">내 스크랩</a>
+        <div class="article-container">
+            <div class="no-article" th:if="${boardListVo.getArticles().size() == 0}">
+                게시글이 존재하지 않습니다.
+            </div>
+            <th:block th:each="article : ${boardListVo.getArticles()}">
+                <th:block th:replace="~{bbs/fragments/article-titled.html :: article (${article})}"></th:block>
+                <th:block th:replace="~{bbs/fragments/article-untitled.html :: article (${article})}"></th:block>
+            </th:block>
+        </div>
+        <div class="content-foot">
+            <a class="button" th:if="${myCase.name().equals('MY_ARTICLE') && boardListVo.getMinPage() < boardListVo.getRequestPage()}" th:href="@{'/user/my-article/' + ${boardListVo.getRequestPage() - 1}}" target="_self">&lt; 이전</a>
+            <a class="button" th:if="${myCase.name().equals('MY_ARTICLE') && boardListVo.getRequestPage() < boardListVo.getMaxPage()}" th:href="@{'/user/my-article/' + ${boardListVo.getRequestPage() + 1}}" target="_self">다음 &gt;</a>
+            <a class="button" th:if="${myCase.name().equals('MY_COMMENT_ARTICLE') && boardListVo.getMinPage() < boardListVo.getRequestPage()}" th:href="@{'/user/my-comment-article/' + ${boardListVo.getRequestPage() - 1}}" target="_self">&lt; 이전</a>
+            <a class="button" th:if="${myCase.name().equals('MY_COMMENT_ARTICLE') && boardListVo.getRequestPage() < boardListVo.getMaxPage()}" th:href="@{'/user/my-comment-article/' + ${boardListVo.getRequestPage() + 1}}" target="_self">다음 &gt;</a>
+            <a class="button" th:if="${myCase.name().equals('MY_SCRAP') && boardListVo.getMinPage() < boardListVo.getRequestPage()}" th:href="@{'/user/my-scrap/' + ${boardListVo.getRequestPage() - 1}}" target="_self">&lt; 이전</a>
+            <a class="button" th:if="${myCase.name().equals('MY_SCRAP') && boardListVo.getRequestPage() < boardListVo.getMaxPage()}" th:href="@{'/user/my-scrap/' + ${boardListVo.getRequestPage() + 1}}" target="_self">다음 &gt;</a>
+        </div>
+    </section>
+    <th:block th:replace="~{fragments/aside.html :: aside}"></th:block>
+</main>
+<th:block th:replace="~{fragments/footer.html :: footer}"></th:block>
+</body>
+</html>

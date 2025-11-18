@@ -1,0 +1,29 @@
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<!--/*@thymesVar id="userEntity" type="dev.junghyeon.everytime.entities.member.UserEntity"*/-->
+<!--/*@thymesVar id="comment" type="dev.junghyeon.everytime.dtos.bbs.article.ReadCommentDto"*/-->
+<div th:class="'comment' + ${comment.getParentIndex() == 0 ? '' : ' child'}" th:fragment="comment-template (comment)" th:data-index="${comment.getIndex()}" th:data-parent-index="${comment.getParentIndex()}">
+    <div class="top">
+        <div class="image">
+            <i class="icon fa-solid fa-user"></i>
+        </div>
+        <div class="nickname deleted" th:if="${comment.isDeleted()}">(삭제)</div>
+        <div class="nickname author" th:if="${!comment.isDeleted() && comment.getAnonymousOrder() == 0}" th:text="${(comment.isAnonymous() ? '익명' : comment.getUserNickname()) + '(글쓴이)'}"></div>
+        <div class="nickname" th:if="${!comment.isDeleted() && comment.getAnonymousOrder() != 0}" th:text="${comment.isAnonymous() ? ('익명' + comment.getAnonymousOrder()) : comment.getUserNickname()}"></div>
+        <span class="spring"></span>
+        <span class="text-container" th:data-comment-index="${comment.getIndex()}" th:if="${!comment.isDeleted()}">
+            <span class="text" rel="reply-button" th:if="${comment.getParentIndex() == 0}">대댓글</span>
+            <span class="text" rel="like-button">공감</span>
+            <span class="text" th:if="${userEntity.getIndex() != comment.getUserIndex()}">쪽지</span>
+            <span class="text">신고</span>
+            <span class="text" rel="delete-button" th:if="${userEntity.getIndex() == comment.getUserIndex()}">삭제</span>
+        </span>
+    </div>
+    <div class="content" th:text="${comment.isDeleted() ? '삭제된 댓글입니다.' : comment.getContent()}"></div>
+    <div class="text-container">
+        <div class="text date" th:text="${comment.isDeleted() ? '' : T(dev.junghyeon.everytime.utils.DateUtil).format(comment.getWrittenAt())}"></div>
+        <div th:class="'text like' + ${comment.getLikeCount() != 0 ? '' : ' invisible'}">
+            <i class="icon fa-regular fa-thumbs-up"></i>
+            <span class="count" rel="comment-like" th:data-comment-index="${comment.getIndex()}" th:text="${comment.getLikeCount()}"></span>
+        </div>
+    </div>
+</div>

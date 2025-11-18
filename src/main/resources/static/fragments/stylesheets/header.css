@@ -1,0 +1,164 @@
+body > .header {
+    width: 100%;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+body > .header > .header {
+    width: var(--content-max-width);
+    height: 5rem;
+    align-items: center;
+    background-color: var(--global-color-white);
+    border-bottom: var(--border);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    position: fixed;
+    padding: 0 30rem;
+    z-index: 1;
+}
+
+body > .header > .header > .logo-container {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+body > .header > .header > .logo-container > .link > .logo {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+body > .header > .header > .logo-container > .wrap {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    margin-left: 0.5rem;
+}
+
+body > .header > .header > .logo-container > .wrap > .every.login {
+    color: var(--global-color-red);
+    font-size: 0.75rem;
+}
+
+body > .header > .header > .logo-container > .wrap > .every {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.05rem;
+}
+
+body > .header > .header > .logo-container > .wrap > .college {
+    font-size: 1.5rem;
+    letter-spacing: -0.1rem;
+}
+
+body > .header > .header > .user {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+body > .header > .header > .user > .button {
+    align-items: center;
+    border: var(--border);
+    border-radius: 1rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding: 0.75rem;
+}
+
+body > .header > .header > .user > .message > .icon,
+body > .header > .header > .user > .my > .icon {
+    font-size: 1.25rem;
+}
+
+body > .header > .header > .user > .login {
+    color: var(--global-color-gray1);
+}
+
+body > .header > .header > .user > .register {
+    background-color: var(--global-color-red);
+    border: none;
+    color: var(--global-color-white);
+    font-weight: bold;
+}
+
+body > .header > .header > .user > .button + .button {
+    margin-left: 0.5rem;
+}
+
+body > .header > .header > .service-container {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+body > .header > .header > .service-container > .button {
+    cursor: pointer;
+}
+
+body > .header > .header > .service-container > .button > .service {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 0.75rem;
+}
+
+body > .header > .header > .service-container > .button > .service.selected {
+    color: var(--global-color-red);
+    border-bottom: 0.25rem solid var(--global-color-red);
+    padding-bottom: 1rem;
+}
+
+body > .header > .section {
+    width: 100%;
+    align-items: center;
+    background-color: var(--global-color-gray3);
+    border-bottom: var(--border);
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    overflow-x: auto;
+}
+
+body > .header > .section > .sub-board {
+    border-left: var(--border);
+    display: grid;
+    grid-auto-flow: column;
+    grid-gap: 0.75rem;
+    grid-template-rows: repeat(7, 1fr);
+    padding: 0.25rem 1rem;
+    margin: 1rem 0;
+}
+
+body > .header > .section > .sub-board:last-child {
+    border-right: var(--border);
+}
+
+body > .header > .section > .sub-board > .board {
+    color: var(--global-color-black2);
+    cursor: pointer;
+    font-size: 0.8125rem;
+    margin-right: 3rem;
+    white-space: nowrap;
+    letter-spacing: -0.05rem;
+    font-weight: 400;
+}
+
+body > .header > .section > .sub-board > .board.selected,
+body > .header > .section > .sub-board > .board.etc {
+    color: var(--global-color-red);
+    font-weight: 600;
+}
+
+body > .header > .section > .sub-board > .board:hover {
+    color: var(--global-color-red);
+}

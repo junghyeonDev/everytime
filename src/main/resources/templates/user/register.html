@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>에브리타임</title>
+    <link rel="stylesheet" th:href="@{/root/stylesheets/common.css}">
+    <link rel="stylesheet" th:href="@{/user/stylesheets/register.css}">
+    <script th:if="${registerVo != null && registerVo.getResult().name().equals('DUPLICATE_ID')}">
+        alert('이미 사용 중인 아이디입니다.')
+        window.history.back();
+    </script>
+    <script th:if="${registerVo != null && registerVo.getResult().name().equals('DUPLICATE_EMAIL')}">
+        alert('이미 사용 중인 이메일입니다.')
+        window.history.back();
+    </script>
+    <script th:if="${registerVo != null && registerVo.getResult().name().equals('DUPLICATE_NICKNAME')}">
+        alert('이미 사용 중인 닉네임입니다.')
+        window.history.back();
+    </script>
+    <script th:if="${registerVo != null && (registerVo.getResult().name().equals('FAILURE') || registerVo.getResult().name().equals('ILLEGAL'))}">
+        alert('알 수 없는 이유로 회원가입을 완료하지 못하였습니다.\n\n잠시 후 다시 시도해 주세요.');
+        window.history.back();
+    </script>
+    <script th:if="${registerVo != null && registerVo.getResult().name().equals('SUCCESS')}">
+        alert('회원가입에 성공하였습니다.');
+        window.location.href = '/';
+    </script>
+    <script defer th:src="@{/user/scripts/register.js}"></script>
+</head>
+<body>
+<div class="container">
+    <div class="subtitle">에브리타임 회원가입</div>
+    <div class="content">
+        에브리타임 계정으로 <b>캠퍼스픽, 에브리타임</b> 등<br>
+        다양한 대학생 서비스를 모두 이용하실 수 있습니다.
+    </div>
+    <div class="subtitle">학교 선택</div>
+    <form id="register-form" class="register-form" th:action="@{/user/register}" method="post">
+        <label class="input-container">
+            <div class="name">입학년도</div>
+            <select class="input select" name="studentClass" id="student-class-select">
+                <option selected disabled>연도 선택 (학번)</option>
+                <option th:each="class : ${userStudentClassList}" th:text="'20' + ${class.intValue() < 10 ? '0' : ''} + ${class.intValue()} + '학번'" th:value="${class.intValue()}"></option>
+            </select>
+        </label>
+        <label class="input-container">
+            <div class="name">학교</div>
+            <input rel="college-input" class="input search" type="text" name="college" maxlength="30" placeholder="학교 이름을 검색하세요." autocomplete="off">
+        </label>
+        <label class="input-container">
+            <div class="name">이메일</div>
+            <input rel="email-input" class="input id" type="email" name="email" maxlength="50" placeholder="사용할 이메일을 입력하세요.">
+            <div class="warning"></div>
+        </label>
+        <label class="input-container">
+            <div class="name">닉네임</div>
+            <input rel="nickname-input" class="input nickname" type="text" name="nickname" maxlength="10" placeholder="사용할 닉네임을 입력하세요.">
+            <div class="warning"></div>
+        </label>
+        <label class="input-container">
+            <div class="name">아이디</div>
+            <input rel="id-input" class="input id" type="text" name="id" maxlength="20" placeholder="사용할 아이디를 입력하세요.">
+            <div class="warning"></div>
+        </label>
+        <label class="input-container">
+            <div class="name">비밀번호</div>
+            <input rel="password-input" class="input password" type="password" name="password" maxlength="20" placeholder="사용할 비밀번호를 입력하세요.">
+            <div class="warning">올바른 비밀번호를 입력해 주세요.</div>
+        </label>
+        <label class="input-container">
+            <div class="name">비밀번호 확인</div>
+            <input rel="password-check-input" class="input password-check" type="password" name="passwordCheck" maxlength="20" placeholder="비밀번호를 다시 입력하세요.">
+            <div class="warning">비밀번호가 일치하지 않습니다.</div>
+        </label>
+        <input class="input submit" type="submit" value="다음">
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+body > .main {
+    width: var(--content-max-width);
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+body > .main > .container {
+    width: 30rem;
+    align-items: stretch;
+    border: var(--border);
+    border-radius: 0.5rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin: 0.25rem auto;
+    padding: 1.5rem;
+}
+
+body > .main > .container:first-of-type {
+    margin-top: 1.5rem;
+}
+
+body > .main > .container > .top {
+    width: 100%;
+    align-items: flex-start;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+body > .main > .container > .top > .title {
+    font-size: 1.375rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+body > .main > .container > .top > .logout {
+    background-color: var(--global-color-red);
+    border-radius: 1rem;
+    color: var(--global-color-white);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 0.5rem 0.75rem;
+}
+
+body > .main > .container > .bottom {
+    align-items: stretch;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+body > .main > .container > .bottom > .image {
+    width: 3rem;
+    height: 3rem;
+    align-items: center;
+    background-color: var(--profile-background-color);
+    border-radius: 0.5rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-right: 1rem;
+}
+
+body > .main > .container > .bottom > .image > .icon {
+    color: var(--global-color-white);
+    font-size: 2rem;
+}
+
+body > .main > .container > .bottom > .info {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+body > .main > .container > .bottom > .info > .text {
+    color: var(--global-color-gray1);
+    font-size: 0.75rem;
+}
+
+body > .main > .container > .bottom > .info > .id {
+    color: var(--global-color-black1);
+    font-weight: 600;
+}
+
+body > .main > .container > .subtitle {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+body > .main > .container > .link {
+    display: block;
+    font-size: 1rem;
+}
+
+body > .main > .container > .link + .link {
+    margin-top: 2rem;
+}
